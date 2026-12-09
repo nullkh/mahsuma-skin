@@ -1,0 +1,893 @@
+<title>Mahsuma Skin: teri parvarishi atlasi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@700;800&family=Bebas+Neue&family=Caveat:wght@700&display=swap">
+<style>
+/* Layout: multi-view guide on hash routes — sticky nav, big editorial headings, illustrated product cards on soft color panels, step/skin/brand/product pages with crumbs and FAQ */
+:root{
+  --bg:#f6f1ff; --surface:#ffffff; --ink:#1d1230; --muted:#5b4a78; --line:#ddd0f3;
+  --coral:#ff4f78; --mint:#b9f3d9; --lilac:#d7c4ff; --sun:#ffe28a; --sky:#b9e6ff;
+  --display:'Syne','Arial Black',sans-serif; --body:'Manrope','Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#150d24; --surface:#21153a; --ink:#f4ecff; --muted:#b7a6d6; --line:#3a2a5c;
+  --coral:#ff6b8f; --mint:#7be0b6; --lilac:#4a3380; --sun:#ffd666; --sky:#5aa9d6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#150d24; --surface:#21153a; --ink:#f4ecff; --muted:#b7a6d6; --line:#3a2a5c;
+  --coral:#ff6b8f; --mint:#7be0b6; --lilac:#4a3380; --sun:#ffd666; --sky:#5aa9d6; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(38px,8vw,84px);line-height:.98}
+h2{font-weight:800;font-size:clamp(26px,4.6vw,38px);line-height:1.08}
+h3{font-weight:700;font-size:19px;line-height:1.2}
+p{margin:0}
+.muted{color:var(--muted)}
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:2px solid var(--ink);margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.nav-in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-block:10px}
+.logo{font-family:var(--display);font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.mk{width:44px;height:42px;flex:none;overflow:visible}
+.wm{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:26px;letter-spacing:.02em;line-height:1}
+.lockup{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.lockup .mk{width:68px;height:65px}.lockup .wm{font-size:40px}
+.lockup small{display:block;font:700 11px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.links{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.links a{font-weight:700;font-size:14px;text-decoration:none;padding:6px 12px;border-radius:999px;border:2px solid transparent}
+.links a:hover{border-color:var(--ink)}
+.links a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.search{font:inherit;font-size:14px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;width:200px;max-width:100%;min-width:0}
+a:focus-visible,button:focus-visible,.search:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+main{padding-block:26px 40px;min-height:70vh}
+.crumbs{font-size:13.5px;color:var(--muted);margin-bottom:18px;display:flex;flex-wrap:wrap;gap:4px 8px}
+.crumbs a{text-decoration:none;font-weight:700}.crumbs a:hover{text-decoration:underline}
+.btn{font:inherit;font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:10px 20px;background:var(--coral);color:#1d1230;cursor:pointer;display:inline-block}
+.btn.alt{background:var(--surface);color:var(--ink)}
+.btn:hover{background:var(--sun);color:#1d1230}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.sec{margin-block:46px}
+.sec>h2{margin-bottom:6px}
+.sec>.lead{color:var(--muted);max-width:68ch;margin-bottom:18px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;padding-block:14px 8px}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);margin-bottom:10px}
+.hero h1 em{font-style:normal;background:var(--mint);color:#1d1230;padding:0 .12em;border-radius:.16em;display:inline-block;transform:rotate(-2deg)}
+.hero .lead{font-size:18px;color:var(--muted);max-width:50ch;margin-block:16px 22px}
+.stage{position:relative;aspect-ratio:1/1;max-width:420px;width:100%;justify-self:center}
+.blob{position:absolute;border-radius:50%;border:2px solid var(--ink)}
+.stage .p{position:absolute;filter:drop-shadow(0 10px 0 rgba(29,18,48,.12))}
+.stage svg{width:100%;height:100%;display:block}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.grid.sm{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.tile{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--surface);border:2px solid var(--ink);border-radius:20px;padding:16px;min-width:0;transition:transform .12s}
+.tile:hover{transform:translateY(-3px)}
+.tile .big{font-family:var(--display);font-weight:800;font-size:22px;line-height:1.1}
+.tile .small{font-size:14.5px;color:var(--muted)}
+.tile .num{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:800;font-size:15px}
+.badge{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:2px 9px;border-radius:999px;color:#1d1230;background:var(--sun)}
+.pcard{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:2px solid var(--ink);border-radius:20px;overflow:hidden;min-width:0;transition:transform .12s}
+.pcard:hover{transform:translateY(-3px)}
+.pcard .art{aspect-ratio:5/4;display:grid;place-items:center;border-bottom:2px solid var(--ink);position:relative}
+.pcard .art svg{width:46%;height:auto;filter:drop-shadow(0 6px 0 rgba(29,18,48,.14))}
+.pcard .art:before{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid var(--ink)}
+.pcard .art svg{position:relative}
+.pcard .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px}
+.pcard .brand{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.pcard .name{font-family:var(--display);font-weight:700;font-size:17px;line-height:1.2}
+.pcard .type{font-size:14px;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:12.5px;font-weight:700;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:2px 10px;background:var(--surface);color:var(--ink)}
+a.pill:hover{background:var(--sun);color:#1d1230}
+/* page head */
+.phead{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;margin-bottom:26px;padding:26px;border:2px solid var(--ink);border-radius:26px}
+.phead .lead{margin-top:10px;max-width:62ch;font-size:17px}
+.phead .big{font-size:64px;line-height:1}
+/* product page */
+.pd{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:26px;align-items:start}
+.pd .art{aspect-ratio:1/1;border:2px solid var(--ink);border-radius:28px;display:grid;place-items:center;position:relative;overflow:hidden}
+.pd .art:before{content:"";position:absolute;width:76%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid var(--ink)}
+.pd .art svg{width:52%;height:auto;position:relative;filter:drop-shadow(0 10px 0 rgba(29,18,48,.14))}
+.pd .info h1{font-size:clamp(30px,5vw,48px);margin-block:6px 8px}
+.pd .brandline{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.pd .brandline a{text-decoration:none;border-bottom:2px solid var(--coral)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:22px}
+.fact{background:var(--surface);border:2px solid var(--ink);border-radius:18px;padding:14px 16px}
+.fact h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;font-family:var(--body);font-weight:800}
+.fact ol,.fact ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+.warn{border-left:6px solid var(--coral);background:var(--surface);border-radius:0 16px 16px 0;padding:12px 16px;margin-top:14px;font-size:15px}
+.timeline{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.timeline a{font-size:13px;font-weight:700;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:3px 11px;background:var(--surface)}
+.timeline a.on{background:var(--coral);color:#1d1230}
+/* content blocks */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.box{background:var(--surface);border:2px solid var(--ink);border-radius:20px;padding:18px}
+.box h3{margin-bottom:8px}
+.box ul,.box ol{margin:0;padding-left:20px;display:grid;gap:6px}
+.box.am{background:var(--sun);color:#1d1230}
+.box.pm{background:var(--ink);color:var(--bg)}
+.box.pm a,.box.am a{font-weight:700}
+.box.good{background:var(--mint);color:#1d1230}
+.box.bad{background:#ffd3dd;color:#1d1230}
+.steps li{margin-bottom:2px}
+.table{overflow-x:auto;border:2px solid var(--ink);border-radius:18px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;padding:11px 14px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-family:var(--display);font-size:13px;letter-spacing:.05em;text-transform:uppercase;background:var(--lilac);color:#1d1230}
+tr:last-child td{border-bottom:0}td:first-child{font-weight:800;white-space:nowrap}
+/* icons + logos */
+.ti{flex:none;width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.72);border:2px solid #1d1230;display:grid;place-items:center}
+.ti svg{width:80%;height:80%}
+.ico{flex:none;width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.7);border:2px solid #1d1230;display:grid;place-items:center;box-shadow:6px 6px 0 rgba(29,18,48,.18)}
+.ico svg{width:76%;height:76%}
+.tile.ic{flex-direction:column}
+.logo-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid #1d1230;border-radius:14px;padding:5px 12px 5px 5px;max-width:100%;min-width:0;text-decoration:none}
+.logo-chip i{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid #1d1230;display:grid;place-items:center;font:800 12px/1 var(--body);font-style:normal;color:#1d1230}
+.logo-chip b{color:var(--lc);line-height:1.05;letter-spacing:.02em;overflow-wrap:anywhere}
+.logo-chip.big{padding:8px 18px 8px 8px;border-radius:18px}.logo-chip.big i{width:48px;height:48px;font-size:17px}
+.pcard .art .logo-chip{position:absolute;left:10px;top:10px;z-index:2}
+.pcard .art .pill-p{position:absolute;right:10px;bottom:10px;z-index:2}
+.hero-ic{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.how3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.how3 .box{display:flex;gap:12px;align-items:flex-start;text-decoration:none}
+.how3 .box:hover{background:var(--sun);color:#1d1230}
+.tile.row2{flex-direction:row;align-items:center;gap:14px}
+.tile .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.phead{grid-template-columns:1fr auto}
+.gtag{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:999px;border:2px solid #1d1230;background:#fff;color:#1d1230;align-self:flex-start}
+.doc{border:2px solid var(--coral);background:var(--surface);border-radius:18px;padding:16px 18px;display:flex;gap:12px}
+.doc b{color:var(--coral)}
+/* faq */
+details{background:var(--surface);border:2px solid var(--ink);border-radius:16px;padding:0;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:14px 18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-family:var(--display);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details .ans{padding:0 18px 16px;color:var(--muted)}
+.empty{padding:26px;border:2px dashed var(--ink);border-radius:18px;text-align:center;color:var(--muted)}
+/* quiz */
+.q{margin-bottom:22px}
+.q h3{margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:inherit;font-weight:700;font-size:15px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:999px;cursor:pointer;text-align:left}
+.opt:hover{background:var(--sun);color:#1d1230}
+.opt[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.result{padding:24px;border:2px solid var(--ink);border-radius:24px;background:var(--mint);color:#1d1230}
+.result h2{margin-block:4px 8px}
+footer{border-top:2px solid var(--ink);padding-block:22px 44px;color:var(--muted);font-size:14px;display:grid;gap:8px}
+@media (max-width:820px){.hero,.pd{grid-template-columns:1fr}.phead{grid-template-columns:1fr auto;gap:14px;padding:18px}.ico{width:84px;height:84px;box-shadow:4px 4px 0 rgba(29,18,48,.18)}.stage{max-width:300px;justify-self:start}.phead .big{font-size:44px}.search{width:100%}}
+@media (max-width:420px){.phead{grid-template-columns:1fr}.ico{order:-1}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile,.pcard{transition:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a9c"/><stop offset="1" stop-color="#ff4f78"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc2d4"/><stop offset="1" stop-color="#ff8fb0"/></linearGradient>
+<linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7c4ff"/><stop offset="1" stop-color="#9c7bf0"/></linearGradient>
+<radialGradient id="gD" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e8fff5"/><stop offset=".55" stop-color="#8fe6c4"/><stop offset="1" stop-color="#2fbf8f"/></radialGradient>
+<radialGradient id="gE" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#fff7e0"/><stop offset="1" stop-color="#ffe28a"/></radialGradient>
+<symbol id="mk" viewBox="16 16 88 84"><g transform="translate(60 74)">
+<ellipse cx="0" cy="12" rx="30" ry="5" fill="#1d1230" opacity=".12"/>
+<g transform="translate(-26 2) rotate(-9)"><path d="M0 0C12 -16.2 12 -40.5 0 -54C-12 -40.5 -12 -16.2 0 0Z" fill="url(#gC)" stroke="#1d1230" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 -9.719999999999999C1.7999999999999998 -24.3 1.7999999999999998 -35.1 0 -44.279999999999994" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g transform="translate(26 2) rotate(9)"><path d="M0 0C12 -16.2 12 -40.5 0 -54C-12 -40.5 -12 -16.2 0 0Z" fill="url(#gC)" stroke="#1d1230" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 -9.719999999999999C1.7999999999999998 -24.3 1.7999999999999998 -35.1 0 -44.279999999999994" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g transform="translate(0 2) rotate(0)"><path d="M0 0C10 -12 10 -30 0 -40C-10 -30 -10 -12 0 0Z" fill="url(#gA)" stroke="#1d1230" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 -7.199999999999999C1.5 -18 1.5 -26 0 -32.8" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g transform="translate(-1 2) rotate(-30)"><path d="M0 0C13 -13.799999999999999 13 -34.5 0 -46C-13 -34.5 -13 -13.799999999999999 0 0Z" fill="url(#gB)" stroke="#1d1230" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 -8.28C1.95 -20.7 1.95 -29.900000000000002 0 -37.72" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" fill="none" stroke-linecap="round"/></g><g transform="translate(1 2) rotate(30)"><path d="M0 0C13 -13.799999999999999 13 -34.5 0 -46C-13 -34.5 -13 -13.799999999999999 0 0Z" fill="url(#gB)" stroke="#1d1230" stroke-width="1.8" stroke-linejoin="round"/><path d="M0 -8.28C1.95 -20.7 1.95 -29.900000000000002 0 -37.72" stroke="#fff" stroke-opacity=".6" stroke-width="1.5" fill="none" stroke-linecap="round"/></g>
+<path d="M0 -4C8 6 10 12 0 18C-10 12 -8 6 0 -4Z" fill="url(#gD)" stroke="#1d1230" stroke-width="1.8" stroke-linejoin="round"/>
+<ellipse cx="-2.6" cy="8" rx="1.8" ry="3.2" fill="#fff" opacity=".85" transform="rotate(18 -3 8)"/>
+</g></symbol></defs></svg>
+<div class="wrap">
+  <nav class="nav" aria-label="Asosiy menyu"><div class="nav-in">
+    <a class="logo" href="#bosh" aria-label="Mahsuma, bosh sahifa"><svg class="mk" viewBox="16 16 88 84"><use href="#mk"/></svg><span class="wm">Mahsuma</span></a>
+    <div class="links" id="links"></div>
+    <input class="search" id="sq" type="search" placeholder="Qidirish: serum, SKIN1004, Nivea..." aria-label="Qidirish">
+  </div></nav>
+  <main id="app"></main>
+  <footer>
+    <span style="display:flex;align-items:center;gap:10px"><svg class="mk" style="width:34px;height:32px" viewBox="16 16 88 84"><use href="#mk"/></svg><span><b>Mahsuma</b>: teri parvarishi va kosmetika vositalari bo'yicha ma'lumot qo'llanmasi. Sayt mahsulot sotmaydi.</span></span>
+    <span>Ma'lumotlar umumiy ma'lumot sifatida berilgan, tibbiy maslahat emas. Tarkib va narx o'zgarishi mumkin: xarid qilishdan oldin qadoqdagi yozuvni tekshiring. Teri muammosida dermatologga murojaat qiling.</span>
+    <span>Mahsulot chizmalari va brend yozuvlari tasviriy: haqiqiy qadoq yoki rasmiy logotip emas. Brend nomlari ularning egalariga tegishli.</span>
+  </footer>
+</div>
+
+<script>
+/* ======================= CHIZMALAR ======================= */
+const K = "#1d1230";
+const ICONS = {
+  tube:c=>`<path d="M24 8h16v8H24z" fill="${K}"/><path d="M22 16h20l-3 40H25z" fill="#fff"/><path d="M24 30h16l-.8 12H24.8z" fill="${c}"/>`,
+  bottle:c=>`<rect x="26" y="8" width="12" height="8" fill="${K}"/><path d="M24 16h16v36a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4z" fill="#fff"/><rect x="24" y="28" width="16" height="14" fill="${c}"/>`,
+  dropper:c=>`<path d="M28 8a4 6 0 0 1 8 0v8H28z" fill="${K}"/><rect x="24" y="16" width="16" height="6" fill="${K}"/><path d="M25 22h14v30a4 4 0 0 1-4 4H29a4 4 0 0 1-4-4z" fill="#fff"/><path d="M25 36h14v10H25z" fill="${c}"/>`,
+  jar:c=>`<rect x="14" y="14" width="36" height="12" rx="3" fill="${K}"/><path d="M16 26h32v22a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6z" fill="#fff"/><rect x="16" y="34" width="32" height="10" fill="${c}"/>`,
+  pump:c=>`<path d="M28 6h14" fill="none"/><rect x="29" y="8" width="6" height="10" fill="${K}"/><path d="M22 18h20v34a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z" fill="#fff"/><rect x="22" y="30" width="20" height="14" fill="${c}"/>`,
+  stick:c=>`<rect x="28" y="6" width="8" height="16" rx="3" fill="${K}"/><rect x="26" y="22" width="12" height="34" rx="3" fill="#fff"/><rect x="26" y="34" width="12" height="8" fill="${c}"/>`,
+  lipstick:c=>`<rect x="20" y="40" width="24" height="18" rx="3" fill="#fff"/><rect x="25" y="24" width="14" height="16" fill="${K}"/><path d="M26 24V14q6-8 12 0v10z" fill="${c}"/>`,
+  perfume:c=>`<rect x="22" y="26" width="20" height="28" rx="5" fill="#fff"/><rect x="28" y="17" width="8" height="9" fill="${K}"/><rect x="24" y="8" width="16" height="9" rx="2" fill="${K}"/><rect x="22" y="38" width="20" height="10" fill="${c}"/>`,
+  compact:c=>`<path d="M8 36q0-10 24-10t24 10v6q0 12-24 12T8 42z" fill="#fff"/><ellipse cx="32" cy="36" rx="17" ry="8" fill="${c}"/><path d="M12 30q-2-14 20-14t20 14" fill="#fff"/>`,
+  spray:c=>`<rect x="22" y="22" width="20" height="34" rx="4" fill="#fff"/><rect x="26" y="14" width="12" height="8" fill="${K}"/><path d="M38 16h8M46 12v8" fill="none"/><rect x="22" y="34" width="20" height="10" fill="${c}"/>`
+};
+const art = (kind,c) => `<svg viewBox="0 0 64 64" fill="none" stroke="${K}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ICONS[kind](c)}</svg>`;
+
+/* Har bir sahifa uchun o'z belgisi */
+const FACE = `<circle cx="32" cy="32" r="22" fill="#fff"/>`;
+const EYES = `<circle cx="24" cy="29" r="2" fill="${K}" stroke="none"/><circle cx="40" cy="29" r="2" fill="${K}" stroke="none"/>`;
+const LIPS = c=>`<path d="M6 32q10-14 26-8q16-6 26 8q-10 18-26 18Q16 50 6 32z" fill="${c}"/><path d="M6 32q26 6 52 0"/>`;
+const GL = {
+ "skin-quruq":c=>`${FACE}<path d="M21 17l4 6-3 5 4 5M43 19l-4 5 4 4-3 6"/><circle cx="24" cy="38" r="2" fill="${K}" stroke="none"/><circle cx="40" cy="38" r="2" fill="${K}" stroke="none"/><path d="M26 47h12"/><path d="M6 10l9 2-4 8z" fill="${c}"/><path d="M50 8l7 5-8 4z" fill="${c}"/><path d="M52 46l7 3-6 6z" fill="${c}"/>`,
+ "skin-yogli":c=>`${FACE}<path d="M19 22q4-7 12-7" stroke="${c}" stroke-width="5"/>${EYES}<path d="M25 41q7 5 14 0"/><path d="M51 10q6 8 0 12q-6-4 0-12z" fill="${c}"/><path d="M11 44q5 7 0 11q-5-4 0-11z" fill="${c}"/>`,
+ "skin-aralash":c=>`${FACE}<path d="M18 18h28v9H36v21h-8V27H18z" fill="${c}"/><circle cx="32" cy="32" r="22"/>`,
+ "skin-normal":c=>`${FACE}${EYES}<path d="M22 38q10 10 20 0"/><path d="M53 6v12M47 12h12" stroke="${c}" stroke-width="3.5"/>`,
+ "skin-sezgir":c=>`${FACE}${EYES}<circle cx="19" cy="38" r="5" fill="${c}" stroke="none"/><circle cx="45" cy="38" r="5" fill="${c}" stroke="none"/><path d="M28 44q4 3 8 0"/><path d="M52 6c-3-4-8 1-4 5l4 4 4-4c4-4-1-9-4-5z" fill="${c}"/>`,
+ "etap-tozalash":c=>`<circle cx="24" cy="38" r="15" fill="${c}"/><circle cx="46" cy="24" r="9" fill="#fff"/><circle cx="42" cy="49" r="6" fill="#fff"/><circle cx="20" cy="13" r="4.5" fill="#fff"/><path d="M15 34q3-5 8-4"/>`,
+ "etap-tonik":c=>`<circle cx="28" cy="38" r="18" fill="#fff"/><circle cx="28" cy="38" r="10" fill="${c}"/><path d="M49 6q9 11 0 16q-9-5 0-16z" fill="${c}"/>`,
+ "etap-serum":c=>ICONS.dropper(c),
+ "etap-koz":c=>`<path d="M5 36q27-30 54 0q-27 26-54 0z" fill="#fff"/><circle cx="32" cy="35" r="10" fill="${c}"/><circle cx="32" cy="35" r="4" fill="${K}"/><path d="M13 25l-4-7M32 17V8M51 25l4-7"/>`,
+ "etap-namlash":c=>ICONS.jar(c),
+ "etap-spf":c=>`<circle cx="32" cy="32" r="12" fill="${c}"/><path d="M32 5v8M32 51v8M5 32h8M51 32h8M13 13l6 6M45 45l6 6M13 51l6-6M45 19l6-6"/>`,
+ "etap-niqob":c=>`<path d="M32 6c-14 0-21 10-21 24 0 15 9 28 21 28s21-13 21-28C53 16 46 6 32 6z" fill="${c}"/><ellipse cx="23" cy="28" rx="6" ry="3.5" fill="#fff"/><ellipse cx="41" cy="28" rx="6" ry="3.5" fill="#fff"/><rect x="25" y="42" width="14" height="6" rx="3" fill="#fff"/>`,
+ "bolim-pardoz":c=>ICONS.lipstick(c),
+ "bolim-soch":c=>`<path d="M24 5C46 12 18 28 36 42c8 6 4 14-4 17 4-9-4-14-10-22C10 22 32 18 24 5z" fill="${c}"/><path d="M40 8c10 10 8 20 4 28" /><path d="M16 30c-4 8-2 16 4 24"/>`,
+ "bolim-tana":c=>`<path d="M8 28a24 15 0 0 1 48 0z" fill="${c}"/><path d="M18 36v7M30 36v11M44 36v7M24 50v6M38 52v6"/>`,
+ "bolim-lab":c=>LIPS(c),
+ "bolim-poydevor":c=>ICONS.pump(c),
+ "bolim-labrang":c=>ICONS.lipstick(c),
+ "bolim-kozpardoz":c=>`<path d="M5 40q27-26 54 0q-27 20-54 0z" fill="#fff"/><circle cx="32" cy="38" r="9" fill="${c}"/><circle cx="32" cy="38" r="3.5" fill="${K}"/><path d="M9 30l-5-8M19 22l-3-9M32 17V7M45 22l3-9M55 30l5-8"/>`,
+ "bolim-yuzpardoz":c=>ICONS.compact(c),
+ "bolim-atir":c=>ICONS.perfume(c),
+ "pardoz":c=>ICONS.lipstick(c),
+ "bolim-nuqta":c=>`<circle cx="32" cy="32" r="22" fill="${c}"/><circle cx="32" cy="32" r="11" fill="#fff"/><circle cx="32" cy="32" r="3.5" fill="${K}"/>`,
+ "brendlar":c=>`<path d="M7 7h24l26 26-24 24L7 31z" fill="${c}"/><circle cx="19" cy="19" r="4.5" fill="#fff"/>`,
+ "savollar":c=>`<path d="M7 10h50v32H31L18 54V42H7z" fill="${c}"/><path d="M25 24q0-7 7-7t7 7q0 5-7 7v4"/><circle cx="32" cy="41" r="1.8" fill="${K}"/>`,
+ "tanlash":c=>`<circle cx="27" cy="27" r="18" fill="${c}"/><path d="M40 40l17 17" stroke-width="5"/><path d="M19 22q5-7 12-4" stroke="#fff" stroke-width="3"/>`,
+ "muammolar":c=>`<rect x="8" y="8" width="48" height="48" rx="14" fill="${c}"/><path d="M32 18v28M18 32h28" stroke="#fff" stroke-width="7"/>`,
+ "pr-husnbuzar":c=>`${FACE}${EYES}<circle cx="21" cy="41" r="5" fill="${c}"/><circle cx="43" cy="39" r="4.5" fill="${c}"/><circle cx="35" cy="19" r="3.5" fill="${c}"/><circle cx="20" cy="40" r="1.2" fill="#fff" stroke="none"/><circle cx="42" cy="38" r="1.2" fill="#fff" stroke="none"/>`,
+ "pr-qora":c=>`<circle cx="27" cy="27" r="19" fill="#fff"/><circle cx="27" cy="27" r="13" fill="${c}" stroke="none"/><path d="M41 41l16 16" stroke-width="5"/><g fill="${K}" stroke="none"><circle cx="21" cy="21" r="2.2"/><circle cx="32" cy="20" r="2.2"/><circle cx="26" cy="29" r="2.2"/><circle cx="36" cy="31" r="2.2"/><circle cx="19" cy="33" r="2.2"/></g>`,
+ "pr-govak":c=>`<rect x="6" y="6" width="52" height="52" rx="15" fill="${c}"/><g fill="#fff"><ellipse cx="21" cy="21" rx="6" ry="4.5"/><ellipse cx="43" cy="23" rx="5" ry="4"/><ellipse cx="32" cy="38" rx="6.5" ry="5"/><ellipse cx="18" cy="46" rx="4" ry="3.5"/><ellipse cx="46" cy="46" rx="5" ry="4"/></g>`,
+ "pr-yoglilik":c=>`<path d="M32 5C47 24 51 32 51 40a19 19 0 0 1-38 0c0-8 4-16 19-35z" fill="${c}"/><path d="M22 40q1 9 10 11" stroke="#fff" stroke-width="4"/>`,
+ "pr-quruqlik":c=>`<rect x="6" y="10" width="52" height="44" rx="12" fill="${c}"/><path d="M26 10l7 13-9 9 11 9-5 13M45 10l-5 11 9 7"/>`,
+ "pr-pigment":c=>`${FACE}<path d="M19 22q5-4 8 1q-1 6-7 4z" fill="${c}"/><path d="M37 33q6-2 8 4q-4 5-8 1z" fill="${c}"/><circle cx="29" cy="43" r="3.5" fill="${c}"/><circle cx="44" cy="21" r="3" fill="${c}"/>`,
+ "pr-ajin":c=>`${FACE}${EYES}<path d="M19 15q6-3 13 0t13 0M21 21q5-3 11 0t11 0"/><path d="M23 41q9 8 18 0" stroke="${c}" stroke-width="4"/><path d="M12 29l-5-2M12 34l-5 2M52 29l5-2M52 34l5 2"/>`,
+ "pr-qizarish":c=>`${FACE}<circle cx="19" cy="38" r="8" fill="${c}" stroke="none"/><circle cx="45" cy="38" r="8" fill="${c}" stroke="none"/><circle cx="32" cy="35" r="4.5" fill="${c}" stroke="none"/>${EYES}<path d="M27 46q5 3 10 0"/><circle cx="32" cy="32" r="22"/>`,
+ "pr-koz":c=>`<path d="M5 26q27-24 54 0q-27 20-54 0z" fill="#fff"/><circle cx="32" cy="25" r="8" fill="${K}"/><path d="M8 36q24 20 48 0q-24 10-48 0z" fill="${c}"/>`,
+ "pr-kepak":c=>`<circle cx="32" cy="30" r="20" fill="#fff"/><path d="M12 30q20-30 40 0q-20-10-40 0z" fill="${c}"/><g fill="#fff"><path d="M18 46l5 3-3 5-5-3z"/><path d="M33 51l5 2-2 5-5-2z"/><path d="M46 44l5 3-3 5-5-3z"/></g>`,
+ "pr-tokilish":c=>`<path d="M6 14q26-14 52 0"/><path d="M19 18q-6 11 0 19t-2 19M32 19q-6 10 0 17t-2 17M45 18q-6 11 0 19t-2 15" stroke="${c}" stroke-width="5"/>`,
+ "pr-labqurish":c=>`${LIPS(c)}<path d="M23 27l3 6-3 7M41 27l-3 6 3 7" stroke="#fff"/>`
+};
+const gl = (name,c) => `<svg viewBox="0 0 64 64" fill="none" stroke="${K}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${(GL[name]||GL.muammolar)(c||"#ff4f78")}</svg>`;
+const ti = (name,c) => `<span class="ti">${gl(name,c)}</span>`;
+const icoBig = (name,c) => `<div class="ico">${gl(name,c)}</div>`;
+
+/* ======================= MA'LUMOTLAR ======================= */
+const SK =["quruq","yogli","aralash","normal","sezgir"];
+const SKINS = {
+ quruq:{name:"Quruq teri",color:"#ffe28a",short:"Yuvgandan keyin tortishadi, po'st tashlashi mumkin.",
+  sign:["Yuvgandan keyin tortishadi","Po'st tashlashi, g'adir-budur bo'lishi mumkin","Kun davomida deyarli yaltiramaydi"],
+  need:["Kremsimon, ko'piksiz tozalovchi","Namlovchi serum (gialuron kislotasi) va boy krem","Har kuni quyoshdan himoya"],
+  avoid:["Issiq suv","Spirtli toniklar","Kuchli skrablar va tez-tez kislotalar"],
+  am:[["Yumshoq yuvish vositasi yoki iliq suv","tozalash"],["Spirtsiz tonik yoki tinchlantiruvchi sprey","tonik"],["Gialuron kislotali serum","serum"],["Boy namlovchi krem","namlash"],["Quyoshdan himoya (SPF)","spf"]],
+  pm:[["Yumshoq yuvish vositasi (pardoz bo'lsa, avval pardoz olgich)","tozalash"],["Spirtsiz tonik","tonik"],["Namlovchi serum","serum"],["Boy, quyuq krem","namlash"]],
+  why:"Quruq teri namlikni tez yo'qotadi. Asosiy maqsad: yumshoq tozalash va namlikni ushlab turish. Haftada bir marta namlovchi niqob qo'shish mumkin.",
+  faq:[["Quruq va suvsiz teri bir narsami?","Yo'q. Quruq teri yog' (sebum) yetishmasligidan, suvsiz teri esa namlik yetishmasligidan. Suvsizlik yog'li teriga ham xos bo'lishi mumkin. Namlovchi serum va krem ikkalasiga ham yordam beradi."],["Quruq teriga boy kremning o'zi yetadimi?","Ko'pincha ha, lekin teri juda tortishsa, namlovchi serum (gialuron kislotasi) qo'shish foydali. Serumni nam teriga, krem ustidan surting."],["Quruqlik qishda kuchayadi, nima qilish kerak?","Yuvish vositasini yumshoqroq, kremni boyroq tanlang, issiq suvdan qoching. Quruqlik doimiy bo'lib, qichishsa, dermatologga murojaat qiling."]]},
+ yogli:{name:"Yog'li teri",color:"#b9f3d9",short:"Yuzda tez yaltirash, kengaygan g'ovaklar.",
+  sign:["1–2 soatdan keyin yuz yaltiraydi","G'ovaklar kattaroq ko'rinadi","Toshma va qora nuqtalar tez-tez paydo bo'ladi"],
+  need:["Yengil gel yoki ko'pikli yuvish vositasi","Niatsinamid yoki salitsil kislotali (BHA) yordamchi vositalar","Yog'siz gel namlovchi va SPF"],
+  avoid:["Namlovchini butunlay tashlab ketish","Kuniga 3 martadan ko'p yuvish","Og'ir, moyli kremlar"],
+  am:[["Gel yoki ko'pikli yuvish vositasi","tozalash"],["Yengil tonik","tonik"],["Niatsinamidli serum","serum"],["Yengil gel namlovchi","namlash"],["Yog'siz yoki fluid SPF","spf"]],
+  pm:[["Yuvish vositasi (pardoz bo'lsa, avval pardoz olgich)","tozalash"],["Tonik (kislotali: haftada 1–2 marta)","tonik"],["Serum","serum"],["Yengil gel krem","namlash"]],
+  why:"Yog'li teri ham namlikka muhtoj, namlovchini tashlab ketmang. Kislotali vositalarni kamdan-kam va ehtiyotkorlik bilan ishlating. Haftada bir marta gil niqob foydali bo'lishi mumkin.",
+  faq:[["Yog'li teriga namlovchi kerakmi?","Ha. Namlik yetishmasa, teri ko'proq yog' chiqarishi mumkin. Yengil gel yoki fluid tanlang."],["Yuzni ko'proq yuvsam yog'lilik kamayadimi?","Odatda yo'q. Juda tez-tez yuvish terini quritib, qizartirishi mumkin. Ertalab va kechqurun yetarli."],["Mat salfetka va pudra zararlimi?","Kun davomida yaltirashni vaqtincha olib tashlaydi. Zarari yo'q, lekin ularni parvarish o'rniga ishlatmang."]]},
+ aralash:{name:"Aralash teri",color:"#d7c4ff",short:"T-zona yog'li, yonoqlar normal yoki quruq.",
+  sign:["Peshona, burun va iyak yaltiraydi","Yonoqlar normal yoki quruq"],
+  need:["Yumshoq gel tozalovchi","Zonalarga qarab: T-zonaga yengil, yonoqqa boyroq namlovchi","Fluid SPF"],
+  avoid:["Butun yuzga faqat quritadigan vositalar","Butun yuzga faqat og'ir krem"],
+  am:[["Yumshoq yuvish geli","tozalash"],["Tonik","tonik"],["Niatsinamid yoki gialuron serumi","serum"],["Gel-krem: T-zonaga yengil, yonoqqa boyroq","namlash"],["Fluid SPF","spf"]],
+  pm:[["Yuvish geli (pardoz bo'lsa, avval pardoz olgich)","tozalash"],["Tonik","tonik"],["Serum (ehtiyojga qarab)","serum"],["Yengil krem, quruq joylarga boyroq","namlash"]],
+  why:"Aralash terida zonalarga qarab vosita tanlanadi: peshona va burunga yengil, yonoqlarga boyroq tarkib mos keladi.",
+  faq:[["Aralash terida nechta namlovchi kerak?","Bittasi (gel-krem) yetarli bo'lishi mumkin. Ba'zilar quruq yonoqlarga qo'shimcha boyroq krem ishlatadi."],["Kislotali vositani butun yuzga surtsam bo'ladimi?","Avval faqat T-zonaga sinab ko'ring, so'ng kerak bo'lsa kengaytiring."]]},
+ normal:{name:"Normal teri",color:"#9ee7ff",short:"Muvozanatli, kam muammo.",
+  sign:["Yuvgandan keyin qulay","Quruqlik va toshma kam","Kun davomida ozgina yaltirash"],
+  need:["Yumshoq tozalovchi","Oddiy namlovchi","Har kuni SPF"],
+  avoid:["Ortiqcha vositalar bilan teri muvozanatini buzish","Quyoshdan himoyasiz qolish"],
+  am:[["Yumshoq yuvish vositasi","tozalash"],["Namlovchi krem","namlash"],["Quyoshdan himoya (SPF)","spf"]],
+  pm:[["Yumshoq yuvish vositasi (pardoz bo'lsa, avval pardoz olgich)","tozalash"],["Namlovchi krem","namlash"]],
+  why:"Normal teri uchun oddiy tartib yetarli. Quyoshdan himoya har kuni qo'llanilsa, eng katta foyda shundan bo'ladi. Xohlasangiz bitta maqsadli serum (masalan, vitamin C) qo'shing.",
+  faq:[["Normal terida serum kerakmi?","Majburiy emas. Aniq maqsad uchun (tus yorug'ligi, namlik) qo'shsangiz bo'ladi."],["Normal teri o'zgarmaydimi?","Fasl, yosh va stress bilan o'zgarishi mumkin. Tartibni teringizga qarab moslang."]]},
+ sezgir:{name:"Sezgir teri",color:"#ffd3dd",short:"Tez qizaradi, yangi vositaga reaksiya beradi.",
+  sign:["Tez qizaradi yoki achishadi","Yangi vositalarga reaksiya beradi","Quyosh va sovuqqa sezgir"],
+  need:["Xushbo'y moddasiz, oddiy tarkibli vositalar","Tinchlantiruvchi namlovchi","Mineral (sink / titan) SPF mos kelishi mumkin"],
+  avoid:["Kuchli kislotalar va retinolni shifokorsiz boshlash","Bir vaqtda ko'p yangi vosita","Spirt va kuchli xushbo'ylar"],
+  am:[["Xushbo'ysiz yumshoq yuvish vositasi yoki mitsellyar suv","tozalash"],["Tinchlantiruvchi termal suv spreyi","tonik"],["Xushbo'ysiz namlovchi","namlash"],["Mineral yoki yumshoq SPF","spf"]],
+  pm:[["Yumshoq yuvish vositasi","tozalash"],["Tinchlantiruvchi krem yoki balzam","namlash"]],
+  why:"Sezgir teri uchun vositalar soni kam bo'lgani yaxshi. Har bir yangi vositani bittadan qo'shing va bilakda sinab ko'ring. Kislotalar va retinoldan oldin dermatolog bilan maslahatlashing.",
+  faq:[["Sezgir terida yangi vositani qanday sinash kerak?","Bilakning ichki tomoniga yoki quloq orqasiga surtib, 24 soat kuzating. Keyin yuzning kichik joyida 2–3 kun sinang."],["Qizarish doimiy bo'lsa nima qilish kerak?","Dermatologga murojaat qiling: bu rozatsea, dermatit yoki allergiya belgisi bo'lishi mumkin."]]}
+};
+const ORDER = ["tozalash","tonik","serum","koz","namlash","spf","niqob"];
+const STEPS = {
+ tozalash:{name:"Tozalash",color:"#b9f3d9",core:1,why:"Terini kosmetika, yog', ter va chang qoldiqlaridan tozalaydi. Qolgan barcha vositalar toza terida yaxshiroq ishlaydi.",when:"Ertalab (yengil) va kechqurun (to'liq).",
+  how:["Qo'llaringizni yuving","Yuzni iliq (issiq emas) suv bilan ho'llang","Vositani kaftda ko'pirtirib, 30–60 soniya yumshoq aylana harakatda massaj qiling","Iliq suv bilan yaxshilab yuving","Toza sochiq bilan bosib quriting, ishqalamang"],
+  pick:{quruq:"Kremsimon, ko'piksiz; seramid, gialuron kislotasi bo'lsa yaxshi",yogli:"Yengil gel yoki ko'pikli; salitsil kislotali (kamdan-kam)",aralash:"Yumshoq gel",normal:"Yumshoq gel yoki ko'pik",sezgir:"Xushbo'ysiz, ko'piksiz yoki mitsellyar suv"},
+  mistakes:["Juda issiq suv ishlatish","Kuniga 3 martadan ko'p yuvish","Sochiq bilan ishqalab quritish","Zich pardozni faqat yuvish vositasi bilan olishga urinish"],
+  faq:[["Kuniga necha marta yuvish kerak?","Odatda ertalab va kechqurun ikki marta. Quruq va sezgir terida ertalab faqat suv ham yetishi mumkin."],["Mitsellyar suv yuvish o'rnini bosadimi?","Pardoz va kirni olishga yordam beradi. Ko'pchilik uni ikki bosqichli tozalashning birinchi qadami sifatida ishlatadi. Qoldiq sezilsa, suv yoki yuvish vositasi bilan davom eting."],["Yuvgandan keyin teri tortishsa, nima qilish kerak?","Bu ko'pincha vosita juda kuchli yoki suv juda issiq ekanini bildiradi. Yumshoqroq, kremsimon vositaga o'ting."]]},
+ tonik:{name:"Tonik",color:"#9ee7ff",core:0,why:"Yuvgandan keyin terini tinchlantiradi va keyingi vositalarga tayyorlaydi. Ba'zi toniklar kislotalar yordamida yuzani yengil yangilaydi.",when:"Yuvgandan keyin darhol. Kislotali toniklar: kechqurun, haftada 1–2 marta.",
+  how:["Toza yuzga paxta diski yoki kaftingiz bilan surting","Yengil bosib suring, ishqalamang","Quriguncha kuting (1 daqiqa), so'ng serum yoki krem surting"],
+  pick:{quruq:"Spirtsiz, namlovchi",yogli:"Yengil; kislotali (AHA/BHA) kamdan-kam",aralash:"Yengil, spirtsiz",normal:"Istalgan yumshoq tonik",sezgir:"Tinchlantiruvchi sprey, kislotalarsiz"},
+  mistakes:["Spirtli toniklar","Kislotali tonikni har kuni ishlatish","Kislotali tonik va retinolni bir kechada ishlatish","Kislotali vositadan keyin SPF ishlatmaslik"],
+  faq:[["Tonik shartmi?","Yo'q, bu tartibning ixtiyoriy bosqichi. Sezgir terida tinchlantiruvchi sprey yetarli."],["Kislotali toniklarni qanday boshlash kerak?","Kamdan-kam: haftada 1–2 marta, kechqurun. Qizarish yoki achishish bo'lsa, to'xtating. Ertasi kuni SPF shart."]]},
+ serum:{name:"Serum",color:"#d7c4ff",core:0,why:"Faol moddalarning konsentrlangan shakli. Bitta aniq maqsad uchun ishlatiladi: namlik, tus, g'ovaklar.",when:"Tonikdan keyin, namlovchidan oldin. Ertalab va/yoki kechqurun.",
+  how:["2–3 tomchi serum oling","Yuzga yengil bosib surting","1 daqiqa kuting, keyin namlovchi krem surting"],
+  pick:{quruq:"Gialuron kislotasi, seramidlar",yogli:"Niatsinamid",aralash:"Niatsinamid yoki gialuron kislotasi",normal:"Vitamin C yoki gialuron kislotasi",sezgir:"Oddiy tarkib; avval bilakda sinang"},
+  mistakes:["Bir vaqtda 3–4 kuchli faol vositani boshlash","Yangi serumni bilakda sinamaslik","Vitamin C yoki kislotalarni SPF siz ishlatish"],
+  faq:[["Bir vaqtda bir nechta serum ishlatsa bo'ladimi?","Bo'ladi, lekin avval bittasini 2 hafta ishlatib, teri reaksiyasini kuzating. So'ng keyingisini qo'shing."],["Serum shartmi?","Yo'q. Asosiy bosqichlar: yuvish, namlash va SPF. Serum ixtiyoriy qo'shimcha."],["Serumni namlovchidan oldin yoki keyin surtish kerak?","Oldin. Suvli va yupqa tekstura avval, quyuqroq krem keyin surtiladi."]]},
+ koz:{name:"Ko'z atrofi",color:"#ffe28a",core:0,why:"Ko'z atrofi terisi yupqa va tez quriydi. Maxsus yengil krem charchoq va quruqlik belgilarini yumshatishi mumkin.",when:"Ertalab va kechqurun, namlovchidan oldin.",
+  how:["Juda oz miqdor oling (guruch donidan kichik)","Nomsiz barmoq bilan ko'z suyagi bo'ylab yengil bosib suring","Kipriklarga va ko'z shilliq qavatiga yaqinlashtirmang"],
+  pick:{quruq:"Boyroq, namlovchi",yogli:"Yengil gel",aralash:"Yengil krem",normal:"Istalgan yumshoq krem",sezgir:"Xushbo'ysiz, sinab ko'rilgan"},
+  mistakes:["Juda ko'p miqdor surtish","Kiprikka juda yaqin surtish","Ishqalash yoki tortish"],
+  faq:[["Ko'z atrofi kremi shartmi?","Agar yuz kremi ko'z atrofiga ham mos bo'lsa, alohida krem shart emas."],["Ko'z ostidagi qora doiralar kremdan ketadimi?","Sabablari turlicha (irsiyat, uyqu, allergiya). Krem ularni yengillashtirishi mumkin, kafolat yo'q. Davom etsa, shifokorga ko'rinish."]]},
+ namlash:{name:"Namlash",color:"#ffb3c6",core:1,why:"Terida namlikni ushlab turadi va to'siq qatlamini mustahkamlaydi. Yog'li teri uchun ham kerak.",when:"Ertalab va kechqurun, yuvgandan keyin teri hali nam bo'lganda.",
+  how:["No'xat kattaligida miqdor oling","Peshona, yonoq, burun va iyakka nuqtalab suring","Yuqoriga qarab yengil massaj bilan taqsimlang"],
+  pick:{quruq:"Boy krem; seramid, gialuron kislotasi",yogli:"Yengil gel yoki fluid",aralash:"Gel-krem; quruq joylarga boyroq",normal:"O'rtacha tekstura",sezgir:"Xushbo'ysiz, tinchlantiruvchi"},
+  mistakes:["Yog'li teri bo'lgani uchun namlamaslik","Juda ko'p miqdor surtish","Yuz uchun tana kremini ishlatish"],
+  faq:[["Yog'li terim bor, namlovchi kerakmi?","Ha, yengil gel yoki fluid shaklida."],["Kechqurun alohida krem kerakmi?","Majburiy emas. Ba'zilar kechqurun quyuqroq krem ishlatadi."],["Namlovchi va SPFni aralashtirib surtsam bo'ladimi?","Alohida surting. Aralashtirish himoya darajasini pasaytirishi mumkin."]]},
+ spf:{name:"Quyoshdan himoya",color:"#fff0a8",core:1,why:"Ultrabinafsha nurlar ajin, dog' va teri shikastlanishining asosiy sabablaridan biri. Bulutli kunda ham ta'sir qiladi, derazadan UVA nurlari o'tadi.",when:"Ertalab, parvarishning oxirgi bosqichi (pardozdan oldin). Ochiq havoda har 2 soatda yangilang.",
+  how:["Namlovchidan keyin ikki barmoq uzunligidagi miqdor oling (yuz uchun)","Yuz, bo'yin va quloqlarga teng taqsimlang","Terlagandan yoki suvdan keyin qayta surting"],
+  pick:{quruq:"Kremsimon, namlovchi",yogli:"Fluid yoki gel, yog'siz",aralash:"Fluid",normal:"Istalgan",sezgir:"Mineral (sink oksidi / titan dioksidi) filtrli"},
+  mistakes:["Juda oz miqdor surtish","Faqat yozda ishlatish","SPFli pardozni yetarli deb hisoblash","Yangilamaslik"],
+  faq:[["SPF 30 va SPF 50 farqi nima?","SPF 30 UVB nurlarning taxminan 97%, SPF 50 taxminan 98% ini to'sadi. Farq kichik: to'g'ri miqdorda surtish muhimroq."],["Uyda ham kerakmi?","Deraza yonida uzoq o'tirsangiz, ha: derazadan UVA nurlari o'tadi."],["Pardoz ustidan SPFni qanday yangilash kerak?","SPF spreyi yoki SPFli pudra variantlari mavjud. Ular asosiy himoyaning o'rnini bosmaydi, faqat yangilashga yordam beradi."]]},
+ niqob:{name:"Niqob",color:"#c8f7a6",core:0,why:"Vaqtinchalik qo'shimcha parvarish: namlantirish, tozalash yoki tinchlantirish.",when:"Haftada 1–2 marta, tozalagandan keyin. Ishlab chiqaruvchi ko'rsatmasiga qarang.",
+  how:["Toza teriga yupqa qatlam surting","Ko'z va lab atrofidan chetlab o'ting","Ko'rsatilgan vaqt (odatda 10–15 daqiqa) saqlang","Yuving, keyin namlovchi surting"],
+  pick:{quruq:"Namlovchi yoki kremsimon niqob",yogli:"Gil niqob",aralash:"Gil niqobni faqat T-zonaga",normal:"Istalgan",sezgir:"Tinchlantiruvchi, qisqa vaqt"},
+  mistakes:["Gil niqobni qotib ketguncha ushlab turish","Niqobni ko'rsatilganidan ko'p ishlatish","Sezgir terida kuchli niqob ishlatish"],
+  faq:[["Gil niqob terini quritadimi?","Ba'zi hollarda ha. Qotib ketishidan oldin yuving, quruq teriga kam ishlating."],["Niqob shartmi?","Yo'q, bu qo'shimcha parvarish. Asosiy bosqichlar muhimroq."]]}
+};
+const SECTIONS = {
+ soch:{name:"Soch parvarishi",color:"#d7c4ff",why:"Yuvish, oziqlantirish va himoya. Soch turi (quruq, yog'li, shikastlangan) tanlovga ta'sir qiladi.",
+  how:["Shampunni asosan bosh terisiga surting","Konditsionerni uchlariga surting","Niqob yoki tiklovchi vositani ko'rsatmaga qarab ishlating","Moyni oz miqdorda uchlariga surting"],
+  pick:"Yog'li bosh terisi uchun yengil shampun, quruq va shikastlangan uchlar uchun konditsioner va niqob tanlang.",
+  faq:[["Sochni necha marta yuvish kerak?","Soch va bosh terisi turiga bog'liq. Ko'pchilik haftada 2–4 marta yuvadi."],["Soch moyini qayerga surtish kerak?","Asosan o'rta qismdan uchigacha, bosh terisiga emas."]]},
+ tana:{name:"Tana parvarishi",color:"#ffe28a",why:"Tananing kundalik tozaligi va namligi. Dushdan keyin namlash eng samarali.",
+  how:["Iliq suvda dush qabul qiling","Yumshoq tozalovchi ishlating","Terini yengil bosib quriting","Nam teriga losion yoki krem surting"],
+  pick:"Quruq teri uchun urea yoki seramidli boy losion tanlang.",
+  faq:[["Tana kremini qachon surtish kerak?","Dushdan keyin 3 daqiqa ichida, teri nam bo'lganda."],["Tirsak va tizzalar nega quruq?","Bu joylarda yog' bezlari kam. Ko'proq krem surting."]]},
+ lab:{name:"Lab parvarishi",color:"#ffc2d1",why:"Lab terisi yupqa va yog' bezlari deyarli yo'q, shuning uchun tez quriydi va yoriladi. Namlik va himoya kerak.",
+  how:["Lab terisini yalamang: so'lak uni yanada quritadi","Kechqurun lab niqobi yoki qalin balzam surting","Kunduzi SPF li lab balzamidan foydalaning","Po'st tashlasa, yulmang: balzam surtib yumshating"],
+  pick:"Mentol, kamfora va kuchli xushbo'y moddasiz, yog' va mum asosidagi balzamni tanlang.",
+  faq:[["Lablar nega tez-tez yoriladi?","Sovuq shamol, quruq havo, lab yalash va suv ichmaslik sabab bo'ladi. Balzam va yetarli suv yordam beradi."],["Lab skrabini ishlatsam bo'ladimi?","Ba'zan, juda yumshoq turini va kamdan-kam. Yorilgan lablarda ishlatmang."]]},
+ nuqta:{name:"Nuqtaviy vositalar",color:"#ffd0a6",why:"Faqat bitta toshma yoki dog'ga qo'yiladigan vositalar: plastirlar va nuqtaviy davolovchilar. Butun yuzga emas.",
+  how:["Toza va quruq teriga qo'ying","Faqat toshmaning ustiga surting yoki yopishtiring","Plastirni ko'rsatmada yozilgan vaqt davomida ushlab turing","Toshmani siqmang"],
+  pick:"Nuqtaviy plastir (gidrokolloid) ochiq, yiringli toshmaga mos. Yopiq, chuqur tugunlarga yordami kam.",
+  faq:[["Plastirni kechasi qo'ysam bo'ladimi?","Ha, odatda kechasi qo'yiladi va ertalab olinadi. Ko'rsatmaga qarang."],["Toshmani siqish mumkinmi?","Yo'q. Siqish yallig'lanishni oshiradi va iz qoldiradi."]]},
+ poydevor:{name:"Poydevor va konsiler",color:"#ffd9c2",why:"Yuz tusini tekislovchi va dog'larni yashiruvchi vositalar. Pardozdan oldin parvarish (yuvish, namlash, SPF) tayyor bo'lishi kerak.",
+  how:["Namlovchi va SPF dan keyin 5–10 daqiqa kuting","Yuz markazidan chetga qarab yupqa qatlam suring","Sfinj yoki cho'tka bilan taqsimlang","Konsilerni poydevordan keyin, kerakli joyga nuqtalab qo'ying"],
+  pick:"Rangni jag chizig'ida, tabiiy yorug'likda sinab tanlang. Yog'li terida matli, quruq terida nurli (glow) tugallanish ko'proq mos keladi.",
+  faq:[["Poydevor rangi mos kelishini qanday bilaman?","Jag chizig'i va bo'yin orasida sinab ko'ring: chegarasi sezilmasa rang mos. Tabiiy yorug'likda tekshiring."],["Poydevor g'ovaklarni tiqadimi?","Pardozni har kuni yaxshilab olib tashlasangiz, tiqilish xavfi kamayadi. Toshmaga moyil teri uchun yog'siz turini tanlang."]]},
+ labrang:{name:"Lab bo'yoqlari",color:"#ffb3c6",why:"Lab bo'yoqlari ranglar, tugallanish (matli, satin, yaltiroq) va qadoq bo'yicha farqlanadi. Lab terisi nozik, shuning uchun bo'yoq ostiga balzam surtish foydali.",
+  how:["Lablarga oldin balzam surting va bir necha daqiqa kuting","Bo'yoqni lab markazidan chetga qarab suring","Aniq kontur uchun qalam yoki cho'tka ishlating","Kechqurun pardoz olgich bilan olib tashlang"],
+  pick:"Matli bo'yoq lablarni quritishi mumkin, satin va kremsimon turlari yumshoqroq. Rangni tabiiy yorug'likda va lab terisida sinab ko'ring.",
+  faq:[["Bo'yoq lablarimni quritsa nima qilaman?","Oldin balzam surting, matli turini kamroq ishlating va kechqurun lab niqobi qo'ying."],["Lab bo'yog'i qancha saqlanadi?","Qadoqdagi ochilgan idish belgisiga (masalan 24M) qarang. Hidi yoki rangi o'zgarsa, ishlatmang."]]},
+ kozpardoz:{name:"Ko'z pardozi",color:"#cdd3ff",why:"Kiprik tushi, ko'z soyalari va boshqa vositalar ko'zni ta'kidlaydi. Ko'z atrofi terisi nozik, shuning uchun yumshoq olib tashlash muhim.",
+  how:["Ko'z atrofi kremi ustidan soyani yupqa suring","Kiprik tushini ildizdan uchigacha silliq harakatda suring","Quriguncha kuting, kerak bo'lsa ikkinchi qatlam qo'shing","Kechqurun maxsus pardoz olgich bilan yumshoq olib tashlang"],
+  pick:"Sezgir ko'z uchun xushbo'ysiz turini tanlang. Suv o'tkazmaydigan tush kuchliroq pardoz olgich talab qiladi.",
+  faq:[["Kiprik tushini necha oyda almashtirish kerak?","Odatda 3 oyda: ochilgandan keyin bakteriya to'planishi mumkin. Ko'z qizarsa, darrov ishlatishni to'xtating."],["Ko'z pardozini qanday olib tashlayman?","Ko'z uchun pardoz olgich yoki mitsellyar suvni paxtaga surib, bir necha soniya bosib turing, ishqalamang."]]},
+ yuzpardoz:{name:"Yuz pardozi",color:"#ffd9a8",why:"Bronzer, yorituvchi, qizil upa va pudra yuzga hajm, nur va rang beradi. Poydevor ustidan yupqa qatlamda ishlatiladi.",
+  how:["Poydevordan keyin ishlating","Bronzerni yuzning soya tushadigan joylariga yengil suring","Qizil upani yonoq do'ngiga, yorituvchini yuqori nuqtalarga qo'ying","Ortiqcha bo'lsa, toza cho'tka bilan yumshating"],
+  pick:"Rang teringiz tusiga yaqin bo'lsin: haddan tashqari qoramtir bronzer iflos ko'rinadi. Kremsimon turi quruq terida, pudra turi yog'li terida qulayroq.",
+  faq:[["Bronzer va yorituvchi nima uchun?","Bronzer yuzga soya va iliq tus beradi, yorituvchi esa yorug'lik tushadigan joylarni ta'kidlaydi."],["Qizil upa rangini qanday tanlayman?","Teri tusi ochiq bo'lsa shaftoli yoki och pushti, qoraroq bo'lsa to'yinganroq mercan yoki olxo'ri ranglarini sinab ko'ring."]]},
+ atir:{name:"Atirlar",color:"#e6c9f5",why:"Atirlar hidning kuchi va saqlanish muddati bo'yicha farqlanadi. Ular parvarish emas, shaxsiy uslub vositasi.",
+  how:["Toza va nam teriga seping (bilak, bo'yin)","Bilaklarni bir-biriga ishqalamang","Bir necha soat o'tgach, asl hidni baholang","Quyoshdan va issiqdan uzoqda saqlang"],
+  pick:"Atirni teringizda sinab ko'ring: hid teriga qarab o'zgaradi. Eau de Parfum odatda Eau de Toilette dan uzoqroq saqlanadi.",
+  faq:[["Atir allergiya qilishi mumkinmi?","Ha, hidli moddalar sezgir terida qizarish yoki qichishish berishi mumkin. Avval bilakning kichik joyida sinang."],["Atirni qanday saqlayman?","Salqin, qorong'i joyda, qopqog'i yopiq holda. Issiqlik va yorug'lik hidni buzadi."]]}
+};
+const MAKEUP = ["poydevor","labrang","kozpardoz","yuzpardoz","atir"];
+const ALLC = [...ORDER, ...Object.keys(SECTIONS)];
+const BRANDS = {
+ boj:{n:"Beauty of Joseon",c:"#f4d58d",land:"Janubiy Koreya",d:"An'anaviy koreys ingredientlari (guruch, ginseng) asosidagi parvarish."},
+ nivea:{n:"NIVEA",c:"#8fb4ff",land:"Germaniya",d:"Klassik kremi bilan tanilgan ommaviy brend."},
+ axisy:{n:"Axis-Y",c:"#cfe9c0",land:"Janubiy Koreya",d:"Iqlim va teri ehtiyojiga moslangan, vegan formulali koreys parvarishi: dog'lar va g'ovaklarga e'tibor."},
+ skin1004:{n:"SKIN1004",c:"#c5eed0",land:"Janubiy Koreya",d:"Madagaskar tsentellasi (Centella asiatica) asosidagi tinchlantiruvchi parvarish."},
+ dior:{n:"Dior",c:"#f2d7dc",land:"Fransiya",lux:1,d:"Parij moda uyining pardozi, atirlari va parvarishi; Rouge Dior lab bo'yog'i bilan tanilgan."},
+ chanel:{n:"Chanel",c:"#e6e6e6",land:"Fransiya",lux:1,d:"Hashamatli pardoz, atir va parvarish; N°5 atiri bilan mashhur."},
+ lv:{n:"Louis Vuitton (La Beauté)",c:"#ead7b8",land:"Fransiya",lux:1,d:"2025-yilda ishga tushgan birinchi pardoz liniyasi: lab bo'yoqlari, balzamlar va ko'z soyalari, to'ldiriladigan qadoqda."},
+ estee:{n:"Estée Lauder",c:"#cfe0f5",land:"AQSH",lux:1,d:"Tungi tiklovchi serumi (Advanced Night Repair) va uzoq saqlanuvchi poydevori bilan tanilgan."},
+ lancome:{n:"Lancôme",c:"#f3c9d2",land:"Fransiya",lux:1,d:"Kiprik tushi, poydevor va Génifique parvarishi bilan tanilgan."},
+ ysl:{n:"YSL Beauty",c:"#d9d9d9",land:"Fransiya",lux:1,d:"Lab bo'yoqlari, yorituvchi qalam va atirlar (Libre)."},
+ armani:{n:"Giorgio Armani Beauty",c:"#dcdcd0",land:"Italiya",lux:1,d:"Luminous Silk poydevori va lab bo'yoqlari bilan tanilgan italyan pardoz brendi."},
+ guerlain:{n:"Guerlain",c:"#f1dfa8",land:"Fransiya",lux:1,d:"Fransuz parfyumeriya uyi: Terracotta bronzeri, atirlar va pardoz."},
+ ct:{n:"Charlotte Tilbury",c:"#f9c6d4",land:"Buyuk Britaniya",lux:1,d:"Pillow Talk lab bo'yog'i, Hollywood Flawless Filter va Magic Cream bilan tanilgan."},
+ clinique:{n:"Clinique",c:"#c9e8d6",land:"AQSH",lux:1,d:"Dermatologik yo'nalishdagi parvarish va yengil pardoz."},
+};
+/* Brend yozuvi (tasviriy wordmark, rasmiy logotip emas): [monogramma, shrift, rang, yozuv] */
+const BRAND_WHY = {
+ boj:"An'anaviy koreys ingredientlari (guruch, ginseng, shuvoq) va yengil teksturalar: namlik, tinchlantirish va kundalik quyoshdan himoya uchun.",
+ nivea:"Quruq teri, tana va lab uchun ishonchli klassik parvarish; Creme dan Luminous630 gacha keng qator, ko'p mamlakatlarda topiladi.",
+ axisy:"Pigment dog'lar, g'ovaklar va to'siq qatlamiga e'tibor beruvchi maqsadli, vegan formulali koreys parvarishi.",
+ skin1004:"Madagaskar tsentellasi (Centella asiatica) asosidagi tinchlantiruvchi parvarish: qizarish, sezgir va tirnashgan teri uchun.",
+ dior:"Rouge Dior lab bo'yog'i, Forever poydevorlari va nurli pardoz uchun hashamatli tanlov.",
+ chanel:"Lab bo'yoqlari, poydevor va N°5 kabi mashhur atirlar uchun.",
+ lv:"Yangi hashamatli lab bo'yoqlari, balzamlar va ko'z soyalari: to'ldiriladigan qadoq tanlovi uchun.",
+ estee:"Tungi tiklovchi serum va uzoq saqlanadigan poydevor uchun.",
+ lancome:"Kiprik tushi, uzoq saqlanuvchi poydevor va Génifique parvarishi uchun.",
+ ysl:"To'yingan lab bo'yoqlari, yorituvchi qalam va Libre atiri uchun.",
+ armani:"Yengil, nurli poydevor (Luminous Silk) va lab bo'yoqlari uchun.",
+ guerlain:"Terracotta bronzeri, atirlar va nafis pardoz uchun.",
+ ct:"Pillow Talk lab bo'yog'i, yuz yorituvchisi va Magic Cream uchun.",
+ clinique:"Yog'siz, dermatologik yondashuvdagi parvarish va yengil pardoz uchun."
+};
+const LOGO = {
+ boj:["BJ","serif","#8a5a00","Beauty of Joseon"], nivea:["Ni","sans","#1b4aa3","NIVEA"],
+ axisy:["AY","cond","#2e7d32","AXIS-Y"], skin1004:["S4","disp","#1b7a3d","SKIN1004"],
+ dior:["D","serif","#1d1d1d","DIOR"], chanel:["C","serif","#000000","CHANEL"], lv:["LV","serif","#6b4423","LOUIS VUITTON"], estee:["EL","serif","#0b2a5a","ESTÉE LAUDER"],
+ lancome:["L","serif","#8a1c3a","LANCÔME"], ysl:["YSL","sans","#111111","YSL BEAUTY"], armani:["GA","serif","#2a2a2a","GIORGIO ARMANI"], guerlain:["G","serif","#7a5c1e","GUERLAIN"],
+ ct:["CT","script","#c2185b","Charlotte Tilbury"], clinique:["Cl","sans","#2e7d32","CLINIQUE"]
+};
+const LFONT = {sans:"font:800 {s}px/1.05 var(--body)",serif:"font:800 {s}px/1.05 'Playfair Display',serif",cond:"font:400 {s}px/1.05 'Bebas Neue',Impact,sans-serif",disp:"font:800 {s}px/1.05 var(--display)",script:"font:700 {s}px/1.05 'Caveat',cursive"};
+function logo(b,s,big){
+  const B=BRANDS[b], L=LOGO[b], z=s||17, f=LFONT[L[1]].replace("{s}",L[1]==="script"?Math.round(z*1.25):L[1]==="cond"?Math.round(z*1.2):z);
+  return `<span class="logo-chip${big?" big":""}" style="--lc:${L[2]}"><i style="background:${B.c}">${L[0]}</i><b style="${f}">${L[3]}</b></span>`;
+}
+const SPFHOW=["Namlovchidan keyin, yuz uchun ikki barmoq uzunligidagi miqdorni oling","Yuz, bo'yin va quloqqa teng taqsimlang","Ochiq havoda har 2 soatda yangilang"];
+const P = [
+ {id:"nivea-creme",b:"nivea",n:"Creme (klassik)",t:"Quyuq universal krem",c:"namlash",a:"jar",s:["quruq","normal"],k:["Quyuq, himoya qatlam hosil qiluvchi tekstura"],w:"Sovuq havoda yuz, qo'l va tanaga",h:["Oz miqdor olib, quruq joylarga surting","Yuzda yupqa qatlam ishlating"],d:"Klassik quyuq krem: qo'l, tana va quruq teri uchun himoya qatlami hosil qiladi.",x:"Quyuqligi sababli yog'li yoki g'ovaklari tiqiladigan teriga yuz uchun mos emas."},
+ {id:"boj-relief-sun",b:"boj",n:"Relief Sun: Rice + Probiotics SPF50+ PA++++",t:"Quyoshdan himoya krem",c:"spf",a:"tube",s:["quruq","normal","aralash"],k:["SPF 50+ PA++++","Guruch ekstrakti","Probiotiklar"],w:"Ertalab, har kuni",h:SPFHOW,d:"Yengil, kremsimon quyoshdan himoya: tarkibida guruch ekstrakti va probiotiklar bor, teriga yengil tarqaladi.",x:"Kimyoviy filtrlar asosida: ko'z atrofiga tushmasin."},
+ {id:"boj-glow-serum",b:"boj",n:"Glow Serum: Propolis + Niacinamide",t:"Yorituvchi serum",c:"serum",a:"dropper",s:["yogli","aralash","normal"],k:["Propolis ekstrakti","Niatsinamid"],w:"Ertalab va kechqurun",h:["Toza teriga 2–3 tomchi suring","Yengil bosib singdiring","Keyin namlovchi, ertalab SPF"],d:"Propolis va niatsinamid asosidagi yengil serum: yog'lilik va tusni tekislashga, teriga yorug'lik berishga mo'ljallangan.",x:"Asalarilik mahsulotlariga allergiya bo'lsa ishlatmang."},
+ {id:"nivea-lip",b:"nivea",n:"Lip Care Original",t:"Lab balzami",c:"lab",a:"stick",s:[],k:["Yog' va mum asosidagi himoya qatlami"],w:"Kun davomida, kerak bo'lganda",h:["Lablarga yupqa qatlam suring","Ovqatdan va sovuq havodan oldin yangilang"],d:"Lablarni quruqlik va shamoldan himoya qiluvchi oddiy balzam.",x:"Lab yaralari yoki yoriqlarida shifokorga murojaat qiling."},
+ {id:"axisy-dark-spot",b:"axisy",n:"Dark Spot Correcting Glow Serum",t:"Dog'larga qarshi serum",c:"serum",a:"dropper",s:["normal","aralash","yogli","quruq"],k:["Niatsinamid (sotuvchilar tavsifiga ko'ra)","O'simlik ekstraktlari"],w:"Ertalab va kechqurun",h:["Toza teriga 2–3 tomchi suring","Dog' bor joylarga ko'proq e'tibor bering","Namlovchi va ertalab SPF"],d:"Pigment dog'lar va notekis tusni yorug'lashtirishga mo'ljallangan serum, ko'pchilik sotuvchilar uni brendning eng mashhur mahsuloti deb ko'rsatadi.",x:"Tarkib versiyalari farq qilishi mumkin: aniq ro'yxat uchun qadoqdagi tarkibni tekshiring. SPFsiz natija bermaydi."},
+ {id:"axisy-artichoke",b:"axisy",n:"Artichoke Intensive Skin Barrier Ampoule",t:"To'siq qatlamini qo'llab-quvvatlovchi ampula",c:"serum",a:"dropper",s:["quruq","sezgir","normal","aralash"],k:["Artishok ekstrakti"],w:"Ertalab va kechqurun",h:["Toza teriga 2–3 tomchi suring","Yengil bosib singdiring","Ustidan namlovchi krem"],d:"Terining himoya qatlamini qo'llab-quvvatlashga mo'ljallangan ampula; Axis-Y ampulalari orasida eng ko'p tilga olinadiganlaridan biri.",x:"Artishok yoki o'simlik ekstraktlariga allergiyasi borlar ehtiyot bo'lsin."},
+ {id:"axisy-mugwort",b:"axisy",n:"Mugwort Pore Clarifying Wash Off Pack",t:"Gil niqob (yuvib tashlanadi)",c:"niqob",a:"jar",s:["yogli","aralash"],k:["Shuvoq (mugwort) ekstrakti","Gil"],w:"Haftada 1–2 marta",h:["Toza teriga yupqa qatlam suring","Ko'z va lab atrofidan chetlab o'ting","Ko'rsatmada yozilgan vaqtdan keyin iliq suv bilan yuving"],d:"Shuvoq ekstrakti va gilga asoslangan niqob: g'ovaklarni tozalash va yengil eksfoliatsiyaga mo'ljallangan.",x:"Quruq va sezgir terini quritishi mumkin. Qotib ketguncha ushlab turmang."},
+ {id:"axisy-sunscreen",b:"axisy",n:"Complete No-Stress Physical Sunscreen SPF50+ PA++++",t:"Mineral quyoshdan himoya",c:"spf",a:"tube",s:["sezgir","normal","aralash","quruq"],k:["SPF 50+ PA++++","Sink oksidi (mineral filtr)","Tsentella"],w:"Ertalab, har kuni",h:SPFHOW,d:"Fizik (mineral) filtrli quyoshdan himoya: sezgir teri uchun yumshoqroq variant sifatida ko'riladi.",x:"Mineral filtrlar yuzda oqish iz qoldirishi mumkin: yupqa taqsimlang."},
+ {id:"skin1004-ampoule",b:"skin1004",n:"Madagascar Centella Ampoule",t:"Tsentella ampulasi",c:"serum",a:"dropper",s:["sezgir","yogli","aralash","normal","quruq"],k:["Centella asiatica ekstrakti"],w:"Ertalab va kechqurun, tonikdan keyin",h:["Tonikdan keyin 2–3 tomchi oling","Yuzga yengil bosib suring","Ustidan krem va ertalab SPF"],d:"Qizargan va tirnashgan terini tinchlantirishga mo'ljallangan yengil ampula. Brendning eng tanilgan mahsuloti.",x:"Faqat tashqi foydalanish uchun. Ekstraktga allergiya bo'lsa ishlatmang. Tarkibni qadoqdan tekshiring."},
+ {id:"skin1004-sun",b:"skin1004",n:"Madagascar Centella Hyalu-Cica Water-Fit Sun Serum SPF50+ PA++++",t:"Suvli quyoshdan himoya serumi",c:"spf",a:"tube",s:["normal","aralash","yogli","quruq"],k:["SPF 50+ PA++++","Tsentella","Gialuron kislotasi"],w:"Ertalab, har kuni",h:SPFHOW,d:"Yengil, suvli tekstura: yog'siz his qilishi va pardoz ostida qulay bo'lishi uchun mo'ljallangan.",x:"Ko'zga tushsa achishishi mumkin. Terlagandan keyin qayta suring."},
+ {id:"boj-glow-deep",b:"boj",n:"Glow Deep Serum: Rice + Alpha Arbutin",t:"Tusni yorituvchi serum",c:"serum",a:"dropper",s:["normal","aralash","quruq","yogli"],k:["Guruch ekstrakti","Alfa-arbutin"],w:"Ertalab va kechqurun",h:["Toza teriga 2–3 tomchi suring","Dog' bor joyga ko'proq e'tibor bering","Namlovchi va ertalab SPF"],d:"Notekis tus va pigment dog'larni yorug'lashtirishga mo'ljallangan serum: guruch ekstrakti va alfa-arbutin asosida.",x:"SPFsiz natija bermaydi. Qichishish bo'lsa to'xtating."},
+ {id:"boj-revive-eye",b:"boj",n:"Revive Eye Serum: Ginseng + Retinal",t:"Ko'z atrofi serumi",c:"koz",a:"dropper",s:["normal","quruq","aralash"],k:["Ginseng ekstrakti","Retinal (retinol hosilasi)"],w:"Kechqurun",h:["Juda oz miqdor oling","Ko'z suyagi bo'ylab nomsiz barmoq bilan bosib suring","Ko'z shilliq qavatiga tushirmang"],d:"Ko'z atrofidagi ingichka chiziqlar va charchoq ko'rinishiga qarshi mo'ljallangan serum.",x:"Retinoid: homiladorlik va emizishda ishlatmang. Ertasi kuni SPF ishlating."},
+ {id:"boj-revive-snail",b:"boj",n:"Revive Serum: Ginseng + Snail Mucin",t:"Tiklovchi serum",c:"serum",a:"dropper",s:["quruq","normal","aralash"],k:["Ginseng ekstrakti","Salyangoz mutsini"],w:"Ertalab va kechqurun",h:["Toza teriga 2–3 tomchi suring","Yengil bosib singdiring","Ustidan krem"],d:"Terining tiklanishi va elastikligini qo'llab-quvvatlashga mo'ljallangan serum.",x:"Salyangoz mahsulotlariga allergiyasi borlar ishlatmasin."},
+ {id:"boj-ginseng-water",b:"boj",n:"Ginseng Essence Water",t:"Essensiya suvi",c:"tonik",a:"bottle",s:["quruq","normal","aralash","sezgir"],k:["Ginseng ekstrakti"],w:"Ertalab va kechqurun",h:["Yuvgandan keyin kaftga oling","Yuzga yengil bosib surting","Keyin serum va krem"],d:"Teri yuzasini yumshatish va teksturani yaxshilashga mo'ljallangan yengil essensiya suvi.",x:"Faqat suyuqlik, krem o'rnini bosmaydi."},
+ {id:"boj-green-plum",b:"boj",n:"Green Plum Refreshing Cleanser",t:"Yumshoq kislotali yuvish vositasi",c:"tozalash",a:"tube",s:["yogli","aralash","normal"],k:["Yashil olxo'ri ekstrakti","Yumshoq kislotali formula"],w:"Ertalab va kechqurun",h:["Ho'l yuzga oz miqdor surting","30 soniya yumshoq massaj qiling","Iliq suv bilan yuving"],d:"Ortiqcha yog'ni cheklab, kirni yumshoq tozalashga mo'ljallangan yuvish vositasi.",x:"Quruq va juda sezgir terida tortishish berishi mumkin."},
+ {id:"boj-matte-sun",b:"boj",n:"Matte Sun Stick: Mugwort + Camelia",t:"Stik quyoshdan himoya",c:"spf",a:"stick",s:["yogli","aralash","normal"],k:["SPF 50+ PA++++","Shuvoq (mugwort)","Kamelya"],w:"Ertalab va kun davomida qayta surtish uchun",h:["Stikni teriga bir necha marta suring","Barmoq yoki sfinj bilan yengil taqsimlang","Ochiq havoda har 2 soatda yangilang"],d:"Matli, stik shaklidagi quyoshdan himoya: kun davomida qayta surtish qulay.",x:"Yupqa surtilsa himoya kamayadi: yetarli miqdorda suring."},
+ {id:"boj-calming",b:"boj",n:"Calming Serum: Green Tea + Panthenol",t:"Tinchlantiruvchi serum",c:"serum",a:"dropper",s:["sezgir","yogli","aralash","normal"],k:["Yashil choy ekstrakti","Pantenol (B5)"],w:"Ertalab va kechqurun",h:["Toza teriga 2–3 tomchi suring","Yengil bosib singdiring","Ustidan krem, ertalab SPF"],d:"Qizargan yoki tirnashgan terini tinchlantirishga mo'ljallangan yengil serum.",x:"Ekstraktlarga allergiya bo'lsa, avval bilakda sinang."},
+ {id:"boj-red-bean",b:"boj",n:"Red Bean Water Gel",t:"Yengil gel namlovchi",c:"namlash",a:"jar",s:["yogli","aralash","sezgir"],k:["Qizil loviya ekstrakti"],w:"Ertalab va kechqurun",h:["Toza teriga yupqa qatlam suring","Yengil massaj bilan taqsimlang"],d:"Yog'li va aralash teriga mo'ljallangan yengil, suvli gel namlovchi.",x:"Juda quruq teri uchun yolg'iz yetmasligi mumkin."},
+ {id:"boj-dynasty",b:"boj",n:"Dynasty Cream",t:"Boy namlovchi krem",c:"namlash",a:"jar",s:["quruq","normal","aralash"],k:["Guruch suvi","Guruch kepagi moyi"],w:"Ertalab va kechqurun",h:["Toza teriga oz miqdor suring","Yengil massaj bilan taqsimlang","Ertalab ustidan SPF"],d:"Quruq va normal terini namlash va yumshatishga mo'ljallangan boyroq krem.",x:"Yog'li va toshmaga moyil teriga og'irlik qilishi mumkin."},
+ {id:"nivea-soft",b:"nivea",n:"Soft",t:"Yengil namlovchi krem",c:"namlash",a:"jar",s:["normal","quruq","aralash"],k:["Jojoba moyi","E vitamini (ishlab chiqaruvchi tavsifiga ko'ra)"],w:"Ertalab va kechqurun",h:["Toza teriga yupqa qatlam suring","Yuz, qo'l yoki tanaga taqsimlang"],d:"Creme dan yengilroq kundalik namlovchi: yuz, qo'l va tana uchun.",x:"Juda quruq yoki yog'li teri uchun mos kelmasligi mumkin."},
+ {id:"nivea-q10",b:"nivea",n:"Q10 Anti-Wrinkle",t:"Ajinga qarshi krem",c:"namlash",a:"jar",s:["normal","quruq","aralash"],k:["Koenzim Q10"],w:"Ertalab yoki kechqurun (turiga qarab)",h:["Toza teriga yupqa qatlam suring","Bo'yin va yuzga taqsimlang","Kunduzgi turida ustidan alohida SPF kerak bo'lishi mumkin"],d:"Ajinlarga qarshi kundalik krem liniyasi. Tarkibi va turlari mamlakatga qarab farq qiladi.",x:"Qadoqdagi tarkibni tekshiring. Kunduzgi turi SPF o'rnini to'liq bosmasligi mumkin."},
+ {id:"nivea-micellar",b:"nivea",n:"Micellar Water",t:"Mitsellyar suv",c:"tozalash",a:"bottle",s:["sezgir","normal","aralash","quruq","yogli"],k:["Mitsellalar"],w:"Ertalab va kechqurun, pardozni olish uchun",h:["Paxta diskini namlang","Yuz va ko'z atrofiga yengil bosib, so'ng artib oling","Kerak bo'lsa keyin yuvish vositasi"],d:"Pardoz va kirni yumshoq olishga mo'ljallangan mitsellyar suv. Turlari mamlakatga qarab farq qiladi.",x:"Zich pardoz uchun ikki bosqichli tozalash yaxshiroq."},
+ {id:"nivea-luminous",b:"nivea",n:"Luminous630 Dark Spot Serum",t:"Dog'larga qarshi serum",c:"serum",a:"dropper",s:["normal","aralash","yogli","quruq"],k:["Luminous630 faol kompleksi (ishlab chiqaruvchi tavsifiga ko'ra)"],w:"Ertalab va kechqurun",h:["Toza teriga 2–3 tomchi suring","Dog' bor joyga e'tibor bering","Namlovchi va ertalab SPF"],d:"Pigment dog'lar va notekis tusga mo'ljallangan serum.",x:"SPF majburiy. Mamlakatga qarab nomi va tarkibi farq qiladi: qadoqni tekshiring."},
+ {id:"nivea-creme-shower",b:"nivea",n:"Creme Care Shower Cream",t:"Dush uchun kremsimon vosita",c:"tana",a:"pump",s:[],k:["Kremsimon yuvish tarkibi"],w:"Dushda, har kuni",h:["Nam teriga oz miqdor surting","Ko'pirtirib yuving","Iliq suv bilan chayqang"],d:"Teri quruqligini kamaytirishga mo'ljallangan kremsimon dush vositasi.",x:"Nozik teriga issiq suv bilan ishlatmang."},
+ {id:"nivea-body-milk",b:"nivea",n:"Body Milk",t:"Tana uchun namlovchi sut",c:"tana",a:"pump",s:["quruq","normal"],k:["Namlovchi sut tekstura"],w:"Dushdan keyin, har kuni",h:["Dushdan keyin nam teriga surting","Yengil massaj bilan taqsimlang"],d:"Tanani namlash va yumshatishga mo'ljallangan yengil sut. Turlari mamlakatga qarab farq qiladi.",x:"Yorilgan terida achishishi mumkin."},
+ {id:"axisy-spot",b:"axisy",n:"Spot The Difference Blemish Treatment",t:"Toshma uchun nuqtaviy vosita",c:"nuqta",a:"tube",s:["yogli","aralash"],k:["Toshmaga qarshi nuqtaviy tarkib (qadoqdan tekshiring)"],w:"Kechqurun, toshma ustiga",h:["Toza, quruq teriga","Faqat toshmaning ustiga oz miqdor suring","Butun yuzga surtmang"],d:"Alohida toshmalarni davolashga mo'ljallangan nuqtaviy vosita.",x:"Quruqlik berishi mumkin. Sezgir terida kamroq ishlating."},
+ {id:"axisy-toner",b:"axisy",n:"Daily Purifying Treatment Toner",t:"Tozalovchi tonik",c:"tonik",a:"bottle",s:["yogli","aralash","normal"],k:["Tozalovchi o'simlik ekstraktlari (qadoqdan tekshiring)"],w:"Ertalab va kechqurun",h:["Yuvgandan keyin paxta yoki kaft bilan surting","Yengil bosib singdiring","Keyin serum va krem"],d:"G'ovaklarni yumshoq tozalash va terini yangilashga mo'ljallangan tonik.",x:"Tarkibi o'zgarishi mumkin: sezgir bo'lsangiz avval bilakda sinang."},
+ {id:"skin1004-poremizing",b:"skin1004",n:"Madagascar Centella Poremizing Fresh Ampoule",t:"G'ovaklar uchun ampula",c:"serum",a:"dropper",s:["yogli","aralash"],k:["Centella asiatica ekstrakti"],w:"Ertalab va kechqurun, tonikdan keyin",h:["Tonikdan keyin 2–3 tomchi oling","Yuzga yengil bosib suring","Ustidan krem va ertalab SPF"],d:"G'ovaklar ko'rinishini yumshatish va tinchlantirishga mo'ljallangan ampula.",x:"Tarkibni qadoqdan tekshiring. Ekstraktga allergiya bo'lsa ishlatmang."},
+ {id:"dior-rouge-dior",b:"dior",n:"Rouge Dior",t:"Lab bo'yog'i",c:"labrang",a:"lipstick",s:[],k:["Baxmal (velvet) va satin tugallanish","Ko'p rang","To'ldiriladigan qadoq (ayrim turlari)"],w:"Pardozning oxirida",h:["Lablarga oldin balzam surting","Bo'yoqni lab markazidan chetga qarab suring","Kontur uchun qalam yoki cho'tka ishlating"],d:"Dior ning eng tanilgan lab bo'yog'i: to'yingan rang va uzoq saqlanishga mo'ljallangan.",x:"Rang tanlovi shaxsiy: do'konda tabiiy yorug'likda sinab ko'ring. Matli turi lablarni quritishi mumkin."},
+ {id:"dior-addict-lip-glow",b:"dior",n:"Addict Lip Glow",t:"Rangli lab balzami",c:"labrang",a:"stick",s:[],k:["Lab rangiga moslashadigan tus"],w:"Kun davomida",h:["Lablarga yupqa qatlam suring","Kerak bo'lganda yangilang"],d:"Lab rangini tabiiy ta'kidlaydigan, yengil balzam.",x:"Asosiy lab parvarishi vositasi emas."},
+ {id:"dior-forever-skin-glow",b:"dior",n:"Forever Skin Glow",t:"Nurli poydevor",c:"poydevor",a:"pump",s:["normal","quruq","aralash"],k:["Nurli (glow) tugallanish","Ko'p tus"],w:"Parvarish va SPF dan keyin",h:["Namlovchi va SPF dan keyin 5–10 daqiqa kuting","Yuz markazidan chetga qarab oz miqdorni suring","Sfinj yoki cho'tka bilan yupqa taqsimlang"],d:"Terini nurli ko'rsatishga mo'ljallangan poydevor.",x:"Yog'li terida yaltiroqlikni oshirishi mumkin. Rang tanlovi shaxsiy: do'konda tabiiy yorug'likda sinab ko'ring."},
+ {id:"dior-forever-correct",b:"dior",n:"Forever Skin Correct",t:"Konsiler",c:"poydevor",a:"stick",s:[],k:["To'liq yopish (full coverage)"],w:"Poydevordan keyin, kerakli joyga",h:["Kam miqdorni nuqtalab qo'ying","Barmoq yoki sfinj bilan yengil bosib taqsimlang"],d:"Ko'z osti va dog'larni yashirishga mo'ljallangan konsiler.",x:"Quruq ko'z atrofida chiziqlarni ta'kidlashi mumkin: oldin ko'z atrofi kremini suring."},
+ {id:"dior-rouge-blush",b:"dior",n:"Rouge Blush",t:"Qizil upa",c:"yuzpardoz",a:"compact",s:[],k:["Pudra tekstura"],w:"Poydevordan keyin",h:["Cho'tkaga oz miqdor oling","Yonoq do'ngiga yengil suring","Chetlarini yumshating"],d:"Yonoqlarga rang berish uchun pudrali qizil upa.",x:"Rang tanlovi shaxsiy: do'konda tabiiy yorug'likda sinab ko'ring."},
+ {id:"chanel-rouge-coco-flash",b:"chanel",n:"Rouge Coco Flash",t:"Lab bo'yog'i",c:"labrang",a:"lipstick",s:[],k:["Yaltiroq, rangli tugallanish"],w:"Pardozning oxirida",h:["Lablarga oldin balzam surting","Bo'yoqni lab markazidan chetga qarab suring","Kontur uchun qalam yoki cho'tka ishlating"],d:"Chanel ning rangli, yaltiroq lab bo'yog'i.",x:"Rang tanlovi shaxsiy: do'konda tabiiy yorug'likda sinab ko'ring."},
+ {id:"chanel-les-beiges",b:"chanel",n:"Les Beiges Eau de Teint",t:"Yengil poydevor",c:"poydevor",a:"pump",s:["normal","quruq","aralash"],k:["Yengil, tabiiy tugallanish"],w:"Parvarish va SPF dan keyin",h:["Namlovchi va SPF dan keyin 5–10 daqiqa kuting","Yuz markazidan chetga qarab oz miqdorni suring","Sfinj yoki cho'tka bilan yupqa taqsimlang"],d:"Terini tabiiy, yengil ko'rsatishga mo'ljallangan poydevor.",x:"Rang tanlovi shaxsiy: do'konda tabiiy yorug'likda sinab ko'ring."},
+ {id:"chanel-no5",b:"chanel",n:"N°5 Eau de Parfum",t:"Atir",c:"atir",a:"perfume",s:[],k:["Gulli-aldegidli hid oilasi"],w:"Kun davomida, kerak bo'lganda",h:["Toza teriga bilak va bo'yinga 1–2 marta seping","Bilaklarni ishqalamang","Quyoshdan va issiqdan uzoqda saqlang"],d:"Chanel ning eng mashhur atiri.",x:"Hidli moddalarga allergiya bo'lsa, avval bilakda sinang."},
+ {id:"chanel-coco-mademoiselle",b:"chanel",n:"Coco Mademoiselle",t:"Atir",c:"atir",a:"perfume",s:[],k:["Sitrus-gulli hid"],w:"Kun davomida",h:["Toza teriga bilak va bo'yinga 1–2 marta seping","Bilaklarni ishqalamang","Quyoshdan va issiqdan uzoqda saqlang"],d:"Chanel ning mashhur ayollar atirlaridan biri.",x:"Hidli moddalarga allergiya bo'lsa, avval bilakda sinang."},
+ {id:"lv-rouge",b:"lv",n:"LV Rouge",t:"Lab bo'yog'i",c:"labrang",a:"lipstick",s:[],k:["55 rang","Satin va matli tugallanish","To'ldiriladigan qadoq"],w:"Pardozning oxirida",h:["Lablarga oldin balzam surting","Bo'yoqni lab markazidan chetga qarab suring","Kontur uchun qalam yoki cho'tka ishlating"],d:"La Beauté Louis Vuitton ning asosiy lab bo'yog'i, Pat McGrath ishtirokida yaratilgan.",x:"Rang tanlovi shaxsiy: do'konda tabiiy yorug'likda sinab ko'ring. Narx va mavjudligi mamlakatga qarab farq qiladi."},
+ {id:"lv-baume",b:"lv",n:"LV Baume",t:"Rangli lab balzami",c:"lab",a:"stick",s:[],k:["Yarim shaffof rang","To'ldiriladigan qadoq"],w:"Kun davomida",h:["Lablarga yupqa qatlam suring","Kerak bo'lganda yangilang"],d:"Lablarni parvarishlovchi va yengil rang beruvchi balzam.",x:"Narxi yuqori: sotib olishdan oldin rasmiy sotuvchidan tekshiring."},
+ {id:"lv-ombres",b:"lv",n:"LV Ombres",t:"Ko'z soyasi",c:"kozpardoz",a:"compact",s:[],k:["Kompakt, ko'p rangli"],w:"Ko'z pardozida",h:["Ko'z atrofi kremidan keyin soyani yupqa suring","Cho'tka bilan yumshoq taqsimlang"],d:"La Beauté Louis Vuitton ning ko'z soyalari to'plami.",x:"Kechqurun ko'z uchun pardoz olgich bilan olib tashlang."},
+ {id:"el-advanced-night-repair",b:"estee",n:"Advanced Night Repair",t:"Tungi tiklovchi serum",c:"serum",a:"dropper",s:["normal","quruq","aralash","yogli"],k:["Tungi tiklovchi serum"],w:"Kechqurun, yuvgandan keyin",h:["Toza teriga 2–3 tomchi oling","Yuz va bo'yinga yengil bosib suring","Ustidan namlovchi krem"],d:"Estée Lauder ning eng tanilgan serumi: tunda terini tiklashga mo'ljallangan.",x:"Tarkibni qadoqdan tekshiring. Sezgir terida avval bilakda sinang."},
+ {id:"el-double-wear",b:"estee",n:"Double Wear Stay-in-Place Foundation",t:"Uzoq saqlanuvchi poydevor",c:"poydevor",a:"pump",s:["yogli","aralash","normal"],k:["Uzoq saqlanadigan (long-wear) formula","Matga yaqin tugallanish"],w:"Parvarish va SPF dan keyin",h:["Namlovchi va SPF dan keyin 5–10 daqiqa kuting","Yuz markazidan chetga qarab oz miqdorni suring","Sfinj yoki cho'tka bilan yupqa taqsimlang"],d:"Kun bo'yi saqlanishga mo'ljallangan poydevor, ko'p tuslari bor.",x:"Quruq terida qurigan joylarni ta'kidlashi mumkin: yaxshi namlang."},
+ {id:"el-double-wear-mascara",b:"estee",n:"Double Wear Zero-Smudge Lengthening Mascara",t:"Kiprik tushi",c:"kozpardoz",a:"stick",s:[],k:["Yoyilmaydigan formula"],w:"Pardozning oxirida",h:["Cho'tkani kiprik ildizidan uchigacha silliq harakatda suring","Quriguncha kuting, kerak bo'lsa ikkinchi qatlam","Kechqurun ko'z pardoz olgich bilan olib tashlang"],d:"Kiprikni uzaytirishga va yoyilmasligiga mo'ljallangan tush.",x:"Kuchli pardoz olgich talab qilishi mumkin."},
+ {id:"lancome-lash-idole",b:"lancome",n:"Lash Idôle",t:"Kiprik tushi",c:"kozpardoz",a:"stick",s:[],k:["Hajm va uzunlik"],w:"Pardozning oxirida",h:["Cho'tkani kiprik ildizidan uchigacha silliq harakatda suring","Quriguncha kuting, kerak bo'lsa ikkinchi qatlam","Kechqurun ko'z pardoz olgich bilan olib tashlang"],d:"Lancôme ning kiprikka hajm berishga mo'ljallangan tushi.",x:"Ko'z qizarsa, to'xtating."},
+ {id:"lancome-teint-idole",b:"lancome",n:"Teint Idole Ultra Wear",t:"Uzoq saqlanuvchi poydevor",c:"poydevor",a:"pump",s:["yogli","aralash","normal"],k:["Uzoq saqlanadigan formula","Ko'p tus"],w:"Parvarish va SPF dan keyin",h:["Namlovchi va SPF dan keyin 5–10 daqiqa kuting","Yuz markazidan chetga qarab oz miqdorni suring","Sfinj yoki cho'tka bilan yupqa taqsimlang"],d:"Lancôme ning kun bo'yi saqlanishga mo'ljallangan poydevori.",x:"Rang tanlovi shaxsiy: do'konda tabiiy yorug'likda sinab ko'ring."},
+ {id:"lancome-genifique",b:"lancome",n:"Advanced Génifique",t:"Yosh qaytaruvchi serum",c:"serum",a:"dropper",s:["normal","quruq","aralash","sezgir"],k:["Probiotik fraktsiyalar (ishlab chiqaruvchi tavsifiga ko'ra)"],w:"Ertalab va kechqurun",h:["Toza teriga 2–3 tomchi suring","Yengil bosib singdiring","Ustidan krem, ertalab SPF"],d:"Lancôme ning mashhur parvarish seriyasidagi serum.",x:"Tarkibni qadoqdan tekshiring."},
+ {id:"ysl-rouge-pur-couture",b:"ysl",n:"Rouge Pur Couture",t:"Lab bo'yog'i",c:"labrang",a:"lipstick",s:[],k:["To'yingan rang","Satin tugallanish"],w:"Pardozning oxirida",h:["Lablarga oldin balzam surting","Bo'yoqni lab markazidan chetga qarab suring","Kontur uchun qalam yoki cho'tka ishlating"],d:"YSL ning klassik, to'yingan lab bo'yog'i.",x:"Rang tanlovi shaxsiy: do'konda tabiiy yorug'likda sinab ko'ring."},
+ {id:"ysl-touche-eclat",b:"ysl",n:"Touche Éclat",t:"Yorituvchi qalam",c:"yuzpardoz",a:"stick",s:[],k:["Yorituvchi qalam"],w:"Poydevordan keyin, kerakli joyga",h:["Ko'z ostiga va qoshlar ostiga suring","Barmoq uchi bilan yengil bosib taqsimlang"],d:"Charchagan ko'rinishni yorug'lashtirishga mo'ljallangan qalam.",x:"Yupqa surting: ortiqchasi chiziqlarni ta'kidlashi mumkin."},
+ {id:"ysl-all-hours",b:"ysl",n:"All Hours Foundation",t:"Uzoq saqlanuvchi poydevor",c:"poydevor",a:"pump",s:["yogli","aralash","normal"],k:["Uzoq saqlanadigan formula","Matli tugallanish"],w:"Parvarish va SPF dan keyin",h:["Namlovchi va SPF dan keyin 5–10 daqiqa kuting","Yuz markazidan chetga qarab oz miqdorni suring","Sfinj yoki cho'tka bilan yupqa taqsimlang"],d:"Kun bo'yi saqlanishga mo'ljallangan matli poydevor.",x:"Rang tanlovi shaxsiy: do'konda tabiiy yorug'likda sinab ko'ring."},
+ {id:"ysl-libre",b:"ysl",n:"Libre Eau de Parfum",t:"Atir",c:"atir",a:"perfume",s:[],k:["Lavanda va gul hidlari"],w:"Kun davomida",h:["Toza teriga bilak va bo'yinga 1–2 marta seping","Bilaklarni ishqalamang","Quyoshdan va issiqdan uzoqda saqlang"],d:"YSL ning mashhur ayollar atiri.",x:"Hidli moddalarga allergiya bo'lsa, avval bilakda sinang."},
+ {id:"armani-luminous-silk",b:"armani",n:"Luminous Silk Foundation",t:"Nurli poydevor",c:"poydevor",a:"pump",s:["normal","quruq","aralash"],k:["Yengil, nurli tugallanish","Ko'p tus"],w:"Parvarish va SPF dan keyin",h:["Namlovchi va SPF dan keyin 5–10 daqiqa kuting","Yuz markazidan chetga qarab oz miqdorni suring","Sfinj yoki cho'tka bilan yupqa taqsimlang"],d:"Armani ning eng tanilgan poydevori: yengil, tabiiy nurli ko'rinish.",x:"Rang tanlovi shaxsiy: do'konda tabiiy yorug'likda sinab ko'ring."},
+ {id:"armani-lip-power",b:"armani",n:"Lip Power",t:"Lab bo'yog'i",c:"labrang",a:"lipstick",s:[],k:["To'yingan, uzoq saqlanuvchi rang"],w:"Pardozning oxirida",h:["Lablarga oldin balzam surting","Bo'yoqni lab markazidan chetga qarab suring","Kontur uchun qalam yoki cho'tka ishlating"],d:"Armani ning to'yingan rangli lab bo'yog'i.",x:"Rang tanlovi shaxsiy: do'konda tabiiy yorug'likda sinab ko'ring."},
+ {id:"armani-eyes-to-kill",b:"armani",n:"Eyes to Kill Mascara",t:"Kiprik tushi",c:"kozpardoz",a:"stick",s:[],k:["Hajm va to'yingan qora"],w:"Pardozning oxirida",h:["Cho'tkani kiprik ildizidan uchigacha silliq harakatda suring","Quriguncha kuting, kerak bo'lsa ikkinchi qatlam","Kechqurun ko'z pardoz olgich bilan olib tashlang"],d:"Kiprikni to'yingan qora rang va hajm bilan ta'kidlashga mo'ljallangan.",x:"Kuchli pardoz olgich talab qilishi mumkin."},
+ {id:"armani-si",b:"armani",n:"Sì Eau de Parfum",t:"Atir",c:"atir",a:"perfume",s:[],k:["Shirin-gulli hid"],w:"Kun davomida",h:["Toza teriga bilak va bo'yinga 1–2 marta seping","Bilaklarni ishqalamang","Quyoshdan va issiqdan uzoqda saqlang"],d:"Armani ning mashhur ayollar atiri.",x:"Hidli moddalarga allergiya bo'lsa, avval bilakda sinang."},
+ {id:"guerlain-terracotta",b:"guerlain",n:"Terracotta Bronzing Powder",t:"Bronzer",c:"yuzpardoz",a:"compact",s:[],k:["Iliq tus beruvchi pudra"],w:"Poydevordan keyin",h:["Yirik cho'tkaga oz miqdor oling","Yuzning soya tushadigan joylariga yengil suring"],d:"Yuzga iliq, quyoshda qoraygan ko'rinish berishga mo'ljallangan bronzer.",x:"Ko'p surtmang: iflos ko'rinishi mumkin. Rang tanlovi shaxsiy: do'konda tabiiy yorug'likda sinab ko'ring."},
+ {id:"guerlain-meteorites",b:"guerlain",n:"Météorites",t:"Yorituvchi pudra",c:"yuzpardoz",a:"compact",s:[],k:["Rangli sharchali pudra"],w:"Pardozning oxirida",h:["Katta cho'tka bilan sharchalarni aylantirib oling","Yuzga yengil seping"],d:"Yuzga yengil nur berishga mo'ljallangan pudra.",x:"Yuzga ko'p surtmang."},
+ {id:"guerlain-rouge-g",b:"guerlain",n:"Rouge G",t:"Lab bo'yog'i",c:"labrang",a:"lipstick",s:[],k:["To'ldiriladigan qadoq","Ko'p rang"],w:"Pardozning oxirida",h:["Lablarga oldin balzam surting","Bo'yoqni lab markazidan chetga qarab suring","Kontur uchun qalam yoki cho'tka ishlating"],d:"Guerlain ning nafis qadoqli lab bo'yog'i.",x:"Rang tanlovi shaxsiy: do'konda tabiiy yorug'likda sinab ko'ring."},
+ {id:"guerlain-mon",b:"guerlain",n:"Mon Guerlain",t:"Atir",c:"atir",a:"perfume",s:[],k:["Lavanda-vanil hid oilasi"],w:"Kun davomida",h:["Toza teriga bilak va bo'yinga 1–2 marta seping","Bilaklarni ishqalamang","Quyoshdan va issiqdan uzoqda saqlang"],d:"Guerlain ning mashhur ayollar atirlaridan biri.",x:"Hidli moddalarga allergiya bo'lsa, avval bilakda sinang."},
+ {id:"ct-pillow-talk",b:"ct",n:"Matte Revolution: Pillow Talk",t:"Matli lab bo'yog'i",c:"labrang",a:"lipstick",s:[],k:["Pillow Talk rangi (pushtimtir-bej)"],w:"Pardozning oxirida",h:["Lablarga oldin balzam surting","Bo'yoqni lab markazidan chetga qarab suring","Kontur uchun qalam yoki cho'tka ishlating"],d:"Charlotte Tilbury ning eng tanilgan lab bo'yog'i rangi.",x:"Rang tanlovi shaxsiy: do'konda tabiiy yorug'likda sinab ko'ring. Matli tekstura lablarni quritishi mumkin."},
+ {id:"ct-flawless-filter",b:"ct",n:"Hollywood Flawless Filter",t:"Yorituvchi poydevor ostiga",c:"yuzpardoz",a:"pump",s:["normal","quruq","aralash"],k:["Yuzga nur beruvchi tekstura"],w:"Poydevor ostiga yoki yolg'iz",h:["Oz miqdorni teriga suring","Yengil massaj bilan taqsimlang"],d:"Terini yengil yorug'lashtirishga mo'ljallangan vosita.",x:"Yog'li terida yaltiroqlikni oshirishi mumkin."},
+ {id:"ct-airbrush-foundation",b:"ct",n:"Airbrush Flawless Foundation",t:"Poydevor",c:"poydevor",a:"pump",s:["normal","aralash","yogli"],k:["Yupqa, matga yaqin tugallanish"],w:"Parvarish va SPF dan keyin",h:["Namlovchi va SPF dan keyin 5–10 daqiqa kuting","Yuz markazidan chetga qarab oz miqdorni suring","Sfinj yoki cho'tka bilan yupqa taqsimlang"],d:"Charlotte Tilbury ning silliq tugallanishli poydevori.",x:"Rang tanlovi shaxsiy: do'konda tabiiy yorug'likda sinab ko'ring."},
+ {id:"ct-magic-cream",b:"ct",n:"Magic Cream",t:"Namlovchi krem",c:"namlash",a:"jar",s:["normal","quruq","aralash"],k:["Namlovchi komponentlar (tarkibni qadoqdan tekshiring)"],w:"Ertalab va kechqurun",h:["Toza teriga yupqa qatlam suring","Yuz va bo'yinga massaj bilan taqsimlang","Ertalab ustidan SPF"],d:"Charlotte Tilbury ning mashhur namlovchi kremi.",x:"Yog'li va toshmaga moyil terida og'irlik qilishi mumkin."},
+ {id:"clinique-black-honey",b:"clinique",n:"Almost Lipstick in Black Honey",t:"Rangli lab balzami",c:"labrang",a:"lipstick",s:[],k:["Yengil rangli, yaltiroq tugallanish"],w:"Kun davomida",h:["Lablarga yupqa qatlam suring","Kerak bo'lganda yangilang"],d:"Clinique ning yengil, yarim shaffof rangli lab bo'yog'i.",x:"Rang tanlovi shaxsiy: do'konda tabiiy yorug'likda sinab ko'ring."},
+ {id:"clinique-take-the-day-off",b:"clinique",n:"Take The Day Off Cleansing Balm",t:"Pardoz olgich balzam",c:"tozalash",a:"jar",s:["quruq","normal","aralash","yogli","sezgir"],k:["Balzam tekstura"],w:"Kechqurun, pardozni olish uchun",h:["Quruq teriga balzamni massaj qiling","Ho'l qo'l bilan emulsiya hosil qiling","Suv bilan yuving, keyin yuvish vositasi"],d:"Pardozni va quyoshdan himoya vositasini yumshoq olib tashlashga mo'ljallangan.",x:"Ko'zga tushmasin."},
+ {id:"clinique-moisture-surge",b:"clinique",n:"Moisture Surge 72-Hour Auto-Replenishing Hydrator",t:"Gel krem",c:"namlash",a:"jar",s:["quruq","normal","aralash"],k:["Gel tekstura","Namlovchi komponentlar"],w:"Ertalab va kechqurun",h:["Toza teriga yupqa qatlam suring","Yengil massaj bilan taqsimlang"],d:"Teriga uzoq vaqt namlik berishga mo'ljallangan gel krem.",x:"Juda quruq teri uchun yolg'iz yetmasligi mumkin."},
+ {id:"clinique-dramatically-different",b:"clinique",n:"Dramatically Different Moisturizing Lotion+",t:"Namlovchi losyon",c:"namlash",a:"pump",s:["quruq","normal","aralash"],k:["Yengil losyon tekstura"],w:"Ertalab va kechqurun",h:["Toza teriga yupqa qatlam suring","Yuz va bo'yinga taqsimlang"],d:"Clinique ning klassik yengil namlovchi losyoni.",x:"Tarkibini qadoqdan tekshiring."}
+];
+const byId = Object.fromEntries(P.map(p=>[p.id,p]));
+const GFAQ = [
+ ["Boshlash",[["Parvarishni nimadan boshlash kerak?","Uch asosiy bosqichdan: yuvish, namlash va quyoshdan himoya. Qolganini (tonik, serum, niqob) keyin, bittadan qo'shing."],["Teri turimni qanday aniqlayman?","Yuvgandan 1 soat keyin teringizga qarang: tortishadimi, yaltiraydimi yoki qulaymi. Yoki <a href='#tanlash'>qisqa testdan</a> o'ting."],["Nechta vosita kerak?","Kamida uchta: yuvish vositasi, namlovchi va SPF. Ko'p vosita yaxshiroq natija degani emas."],["Yangi vositani qanday qo'shish kerak?","Bittadan, har birini 2 hafta kuzating. Bir vaqtda bir nechta yangi vosita boshlamang."]]],
+ ["Xavfsizlik",[["Allergiya bo'lsa nima qilish kerak?","Qizarish, shish yoki kuchli qichishish bo'lsa, vositani to'xtating. Kuchli reaksiyada shifokorga murojaat qiling."],["Homiladorlik va emizish davrida nimaga e'tibor berish kerak?","Retinol va yuqori konsentratsiyali kislotalar bo'yicha shifokor bilan maslahatlashing."],["Teri kasalligi bo'lsa (og'ir toshma, atopik dermatit)?","Dermatologga murojaat qiling. Bu sahifa tibbiy maslahat emas."]]],
+ ["Xarid",[["Bu sayt mahsulot sotadimi?","Yo'q. Bu ma'lumot qo'llanmasi. Narx va mavjudlik do'konlarga qarab farq qiladi."],["Qaysi brend eng yaxshi?","Eng yaxshi brend yo'q: teringizga mos tarkib muhim. Sahifadagi brendlar keng tanilgan tanlov, reyting emas."],["Soxta mahsulotni qanday ajratish mumkin?","Rasmiy sotuvchidan oling. Qadoq sifati, partiya raqami va yaroqlilik muddatini tekshiring. Juda past narxdan ehtiyot bo'ling."],["Yaroqlilik muddatini qanday bilaman?","Ochilgan idish belgisida (raqam + M, masalan 12M) vosita ochilgandan keyin necha oy yaroqli ekani ko'rsatiladi."]]]
+];
+
+/* ======================= MUAMMOLAR ======================= */
+const PROBLEMS = {
+ husnbuzar:{name:"Husnbuzar (akne)",g:"Yuz",color:"#ffb3c6",short:"Yallig'langan toshmalar va qizil dog'lar.",
+  what:"G'ovaklar yog' va o'lik hujayralar bilan tiqilib, yallig'lanish boshlanganda toshma paydo bo'ladi. Bu juda keng tarqalgan holat, uni o'smirlar ham, kattalar ham boshdan kechiradi.",
+  why:["Yog' bezlarining ko'p ishlashi","Gormonal o'zgarishlar (o'smirlik, hayz davri)","G'ovakni tiqadigan og'ir kremlar va pardoz","Toshmani siqish yoki tirnash","Stress va uyqusizlik ba'zilarda kuchaytiradi"],
+  do:["Kuniga 2 marta yumshoq vosita bilan yuving","Yog'siz, yengil namlovchi ishlating: quruq teri ko'proq yog' chiqaradi","Har kuni yog'siz SPF ishlating","Yangi faol moddani bittadan va sekin qo'shing","Yostiq jildi va sochiqni muntazam almashtiring"],
+  avoid:["Toshmani siqish: iz va chandiq qoladi","Qattiq skrab va spirtli tonik","Bir vaqtda ko'p kislota va retinol","Og'ir, moyli kremlar"],
+  act:[["Salitsil kislotasi (BHA)","G'ovak ichini tozalaydi","Quruqlik berishi mumkin: haftada 2–3 martadan boshlang"],["Azelain kislotasi","Yallig'lanish va dog'larga; nisbatan yumshoq","Boshida qichishishi mumkin"],["Niatsinamid","Yog'lilik va qizarishni muvozanatlaydi","Yuqori foizda ba'zilarni qitiqlaydi"],["Retinoidlar (adapalen, retinol)","G'ovak tiqilishini oldini oladi, natija uzoq muddatda","Quruqlik, SPF majburiy, homiladorlikda mumkin emas"],["Benzoil peroksid","Bakteriyalarni kamaytiradi","Quruqlik beradi, mato rangini oqartiradi"]],
+  am:[["Yumshoq yuvish","tozalash"],["Niatsinamidli yengil serum","serum"],["Yog'siz namlovchi","namlash"],["SPF","spf"]],
+  pm:[["Yuvish (pardoz bo'lsa avval olish)","tozalash"],["BHA yoki azelain kislotasi","serum"],["Yengil namlovchi","namlash"],["Ochiq toshmaga plastir","nuqta"]],
+  ids:["axisy-spot","axisy-mugwort","skin1004-ampoule","skin1004-poremizing","boj-green-plum","axisy-toner"],
+  doc:"Og'riqli chuqur tugunlar, chandiq qolayotgan toshma yoki 2–3 oy to'g'ri parvarishdan keyin ham yaxshilanmayotgan holatda dermatologga boring. Retsept bilan samarali davolash bor.",
+  faq:[["Toshma chiqqanda nima qilish kerak?","Siqmang. Yumshoq yuving, kerak bo'lsa plastir yoki nuqtaviy vosita qo'ying va SPF ishlating."],["Natijani qancha kutish kerak?","Odatda 6–8 hafta. Bir vaqtda ko'p yangi vosita boshlamang, aks holda nima ishlaganini bilmaysiz."],["Namlovchi kerakmi?","Ha. Yog'li teriga ham yengil gel krem kerak: namlik yetishmasa teri ko'proq yog' chiqaradi."]]},
+ qora:{name:"Qora nuqtalar",g:"Yuz",color:"#d9d4cc",short:"Burun va iyakdagi qora nuqtalar.",
+  what:"G'ovak ichidagi yog' va o'lik hujayralar havo bilan aloqada oksidlanib, qorayadi. Bu kir emas, shuning uchun uni faqat yuvish bilan ketkazib bo'lmaydi.",
+  why:["Yog' ko'p ishlab chiqarilishi","O'lik hujayralarning ketmay qolishi","Kengaygan g'ovaklar","Tiqiluvchi pardoz va kremlar"],
+  do:["Salitsil kislotali (BHA) vositani haftada 2–3 marta ishlating","Haftada 1 marta gil niqob qo'ying","Yengil, yog'siz namlovchi tanlang","Pardozni har kuni yaxshilab olib tashlang"],
+  avoid:["Siqish va qirish: g'ovakni kengaytiradi","Burun plastirini tez-tez ishlatish","Qattiq zarrachali skrab","Juda tez-tez kislota qo'yish"],
+  act:[["Salitsil kislotasi (BHA)","G'ovak ichiga kirib, tiqinni eritadi","Quruqlik, haftada 2–3 martadan boshlang"],["Gil (kaolin, bentonit)","Ortiqcha yog'ni shimadi","Quruq terini quritishi mumkin"],["Retinoidlar","G'ovaklarning tiqilishini oldini oladi","SPF majburiy, homiladorlikda mumkin emas"]],
+  am:[["Yumshoq yuvish","tozalash"],["Yengil namlovchi","namlash"],["SPF","spf"]],
+  pm:[["Yuvish","tozalash"],["BHA tonik yoki serum","tonik"],["Namlovchi","namlash"],["Haftada 1 marta gil niqob","niqob"]],
+  ids:["axisy-mugwort","skin1004-poremizing","axisy-toner","boj-green-plum"],
+  doc:"Ko'p, yallig'langan va og'riqli toshma qo'shilsa, dermatologga murojaat qiling.",
+  faq:[["Qora nuqtani siqib olsam bo'ladimi?","Tavsiya etilmaydi: g'ovak kengayadi va yallig'lanish chiqishi mumkin. Kislotali vosita xavfsizroq."],["Qora nuqtalar butunlay ketadimi?","Yo'q, ular qaytib to'planadi. Muntazam BHA parvarishi ularni kamaytiradi."]]},
+ govak:{name:"Kengaygan g'ovaklar",g:"Yuz",color:"#cfe3ff",short:"Yuzning o'rtasidagi katta ko'rinadigan g'ovaklar.",
+  what:"G'ovak hajmi asosan irsiyatga va yog'lilikka bog'liq. Ularni butunlay yopib bo'lmaydi, lekin tozalab va yog'ni nazorat qilib kamroq ko'rinadigan qilish mumkin.",
+  why:["Irsiyat","Yog'li teri","Quyoshdan kollagen yo'qolishi (yoshga qarab)","Tiqilgan g'ovaklar"],
+  do:["Salitsil kislotasi yoki niatsinamid ishlating","Har kuni SPF qo'ying: quyosh g'ovaklarni yanada bo'rttirishi mumkin","Haftada 1 marta gil niqob","Matli poydevor ostidan namlovchi surting"],
+  avoid:["Siqish","Issiq suv bilan yuvish","Qattiq skrab","SPFsiz quyosh"],
+  act:[["Niatsinamid","Yog'ni nazorat qiladi, teri yuzasini tekislaydi","Yuqori foizda qitiqlashi mumkin"],["Salitsil kislotasi (BHA)","G'ovak ichini tozalaydi","Quruqlik berishi mumkin"],["Retinoidlar","Uzoq muddatda teri yuzasini tekislaydi","SPF majburiy"]],
+  am:[["Yuvish","tozalash"],["Niatsinamid","serum"],["Yog'siz namlovchi","namlash"],["SPF","spf"]],
+  pm:[["Yuvish","tozalash"],["BHA","tonik"],["Namlovchi","namlash"]],
+  ids:["axisy-mugwort","skin1004-poremizing","axisy-toner","boj-matte-sun"],
+  doc:"G'ovaklar bilan birga yallig'lanish, chandiq yoki og'riq bo'lsa dermatologga boring.",
+  faq:[["G'ovaklarni qisqartirib bo'ladimi?","Doimiy qisqartirib bo'lmaydi. Lekin tozalash va yog'ni nazorat qilish ularni kamroq ko'rsatadi."],["Poydevor g'ovaklarni yashiradimi?","Matli yoki g'ovaklarni to'ldiruvchi poydevor vizual yumshatadi, lekin davolamaydi."]]},
+ yoglilik:{name:"Yog'li yaltiroqlik",g:"Yuz",color:"#ffe28a",short:"Kun davomida yuzning yaltirashi.",
+  what:"Yog' bezlari me'yoridan ko'p sebum ishlab chiqaradi. Bu ko'proq irsiyat, gormonlar va iqlimga bog'liq.",
+  why:["Irsiyat va gormonlar","Issiq va nam havo","Teri quruq bo'lib, himoya uchun yog' chiqarishi","Ortiqcha yuvish"],
+  do:["Yumshoq tozalovchi bilan kuniga 2 marta yuving","Yengil gel namlovchi ishlating","Niatsinamidli serum qo'shing","Matli, yog'siz SPF tanlang","Kun davomida yog'ni artish uchun yupqa salfetka ishlating"],
+  avoid:["Kuniga 3–4 marta yuvish","Spirtli tonik","Namlovchini butunlay tashlab ketish","Siqish"],
+  act:[["Niatsinamid","Yog' ishlab chiqarishni muvozanatlaydi","Yuqori foizda ba'zilarni qitiqlaydi"],["Salitsil kislotasi","G'ovakni yog'dan tozalaydi","Quruqlik beradi"],["Gil","Yog'ni shimadi","Haftada 1–2 marta"]],
+  am:[["Yumshoq yuvish","tozalash"],["Niatsinamid","serum"],["Gel namlovchi","namlash"],["Matli SPF","spf"]],
+  pm:[["Yuvish","tozalash"],["Yengil namlovchi","namlash"],["Haftada 1–2 marta gil niqob","niqob"]],
+  ids:["boj-green-plum","axisy-mugwort","boj-matte-sun","boj-red-bean","axisy-toner"],
+  doc:"Yog'lilik to'satdan keskin oshsa yoki hayz buzilishi, sochlarning ko'payishi bilan birga bo'lsa, shifokorga murojaat qiling (gormonal sabab bo'lishi mumkin).",
+  faq:[["Yog'li teriga namlovchi kerakmi?","Ha, yengil gel turi. Namlik yetishmasa, teri ko'proq yog' chiqaradi."],["Yaltiroqni kun bo'yi qanday kamaytiraman?","Yupqa yog' shimuvchi salfetka yoki matli SPF va yengil pudra yordam beradi."]]},
+ quruqlik:{name:"Quruqlik va po'st tashlash",g:"Yuz va tana",color:"#bfe8ff",short:"Tortishish, po'st tashlash, qichishish.",
+  what:"Terining himoya qatlami namlikni ushlab turolmay qolganda tortishish va po'st tashlash paydo bo'ladi.",
+  why:["Issiq suv va qattiq sovun","Sovuq va quruq havo","Spirtli va kuchli vositalar","Kislota va retinolning ortiqcha ishlatilishi","Suv ichmaslik va kam uyqu"],
+  do:["Kremsimon yumshoq tozalovchi ishlating","Iliq suv bilan yuving","Namlovchini nam teriga suring","Seramid, gialuron va yopuvchi krem birga ishlating","SPFni ham unutmang"],
+  avoid:["Issiq suv","Skrab","Spirtli tonik","Ko'p kislota"],
+  act:[["Seramidlar","Himoya qatlamini tiklaydi","Odatda yaxshi o'tadi"],["Gialuron kislotasi","Namlikni tortadi","Ustidan krem kerak"],["Urea (karbamid)","Namlik ushlaydi, po'stni yumshatadi","Yorilgan terida achishishi mumkin"],["Pantenol (B5)","Tinchlantiradi","Odatda yaxshi o'tadi"]],
+  am:[["Kremsimon tozalash yoki faqat suv","tozalash"],["Gialuronli serum","serum"],["Boy namlovchi","namlash"],["SPF","spf"]],
+  pm:[["Kremsimon tozalash","tozalash"],["Namlovchi serum","serum"],["Boy krem","namlash"]],
+  ids:["boj-ginseng-water","boj-dynasty","axisy-artichoke","nivea-creme","nivea-soft","nivea-creme-shower","nivea-body-milk"],
+  doc:"Qizarish, yorilish, qichishish bilan davom etayotgan quruqlik atopik dermatit yoki ekzema bo'lishi mumkin. Dermatologga boring.",
+  faq:[["Nega namlovchi surtganda ham teri quruq?","Ko'p sabab: issiq suv, kuchli yuvish vositasi yoki krem nam teriga surtilmagani. Avval odatlarni tekshiring."],["Nima yaxshiroq: serum yoki krem?","Ikkalasi: serum namlik beradi, krem uni ushlab turadi."]]},
+ pigment:{name:"Pigment dog'lar va notekis tus",g:"Yuz",color:"#f4d0a0",short:"Quyuq dog'lar, toshmadan keyingi izlar.",
+  what:"Teri ortiqcha pigment (melanin) ishlab chiqarganda quyuq dog'lar hosil bo'ladi. Sabablari: quyosh, toshma izlari, gormonlar.",
+  why:["Quyosh nuri (eng asosiy sabab)","Toshmadan keyingi izlar","Gormonal o'zgarishlar (melazma)","Yallig'lanish va tirnash"],
+  do:["Har kuni SPF 30–50 ishlating: usiz boshqa vositalar ishlamaydi","Ertalab vitamin C yoki alfa-arbutin","Kechqurun azelain kislotasi yoki retinol","Sabr qiling: natija 8–12 haftada ko'rinadi","Quyoshda bosh kiyim kiying"],
+  avoid:["SPFsiz quyosh","Dog'ni qirish yoki siqish","Limon, soda kabi uy retseptlari","Birdaniga ko'p faol modda"],
+  act:[["Vitamin C","Antioksidant, tusni yorug'lashtiradi","Sezgir terini achishtirishi mumkin"],["Alfa-arbutin","Pigment hosil bo'lishini kamaytiradi","SPF bilan birga"],["Azelain kislotasi","Dog' va yallig'lanishga","Boshida qichishish bo'lishi mumkin"],["Niatsinamid","Tusni tekislaydi","Kam miqdordan boshlang"],["Retinol","Teri yangilanishini tezlashtiradi","SPF majburiy, homiladorlikda mumkin emas"]],
+  am:[["Yuvish","tozalash"],["Vitamin C yoki arbutin","serum"],["Namlovchi","namlash"],["SPF","spf"]],
+  pm:[["Yuvish","tozalash"],["Azelain yoki retinol","serum"],["Namlovchi","namlash"]],
+  ids:["axisy-dark-spot","boj-glow-deep","nivea-luminous","boj-relief-sun","boj-matte-sun","skin1004-sun"],
+  doc:"Dog' tez kattalashsa, qirrasi notekis, rangi o'zgarsa yoki qonasa, zudlik bilan dermatologga boring (xavfli bo'lishi mumkin). Melazma ham shifokor nazoratida davolanadi.",
+  faq:[["Dog'larni butunlay ketkazish mumkinmi?","Ko'pi sezilarli ochiladi, lekin SPFsiz qaytadi. Muntazam SPF shart."],["Natijani qancha kutaman?","Odatda 8–12 hafta. Bir narsani kamida 2 oy sinab ko'ring."]]},
+ ajin:{name:"Ajin va yoshga oid o'zgarishlar",g:"Yuz",color:"#e6c9f5",short:"Ingichka chiziqlar, tarangligi kamayishi.",
+  what:"Yosh bilan kollagen va elastin kamayadi. Ajinlarning katta qismi quyosh ta'siriga bog'liq, shuning uchun SPF eng samarali profilaktikadir.",
+  why:["Quyosh nuri","Yosh va irsiyat","Chekish","Kam uyqu va quruq teri"],
+  do:["Har kuni SPF","Kechqurun retinol (sekin boshlab)","Ertalab vitamin C","Yaxshi namlovchi va ko'z atrofi kremi","Yetarli uyqu"],
+  avoid:["SPFsiz quyosh","Retinolni birdaniga ko'p ishlatish","Terini ishqalash","Mo'jiza va'da qiluvchi vositalar"],
+  act:[["Retinol / retinoidlar","Eng yaxshi isbotlangan ajinga qarshi modda","Quruqlik, SPF majburiy, homiladorlikda mumkin emas"],["Vitamin C","Antioksidant himoya","Sezgir terini achishtirishi mumkin"],["Peptidlar","Teri tuzilishini qo'llab-quvvatlaydi","Odatda yaxshi o'tadi"],["Gialuron kislotasi","Vaqtincha to'ldirilgan ko'rinish","Ustidan krem kerak"]],
+  am:[["Yuvish","tozalash"],["Vitamin C","serum"],["Ko'z atrofi kremi","koz"],["Namlovchi","namlash"],["SPF","spf"]],
+  pm:[["Yuvish","tozalash"],["Retinol","serum"],["Ko'z atrofi","koz"],["Boy namlovchi","namlash"]],
+  ids:["boj-revive-eye","boj-revive-snail","boj-dynasty","nivea-q10","boj-relief-sun"],
+  doc:"Retinoiddan keyin kuchli qizarish, yonish yoki yallig'lanish bo'lsa to'xtating va shifokorga murojaat qiling.",
+  faq:[["Retinolni qachon boshlash kerak?","Odatda 25–30 yoshdan, ammo yoshga qarab shart emas. Eng muhimi SPF."],["Retinol va vitamin C birga bo'ladimi?","Ko'pchilik vitamin C ni ertalab, retinolni kechqurun ishlatadi."]]},
+ qizarish:{name:"Qizarish va sezgirlik",g:"Yuz",color:"#ffc2c2",short:"Yuzning tez qizarishi, achishish.",
+  what:"Sezgir terida qizarish, achishish va tez qizib ketish kuzatiladi. Doimiy qizarish rosatsea belgisi bo'lishi mumkin, uni faqat shifokor aniqlaydi.",
+  why:["Issiq, sovuq, shamol","Achchiq ovqat va spirt","Kuchli kislota, skrab, spirtli vositalar","Hidli va efir moyli vositalar","Himoya qatlami buzilishi"],
+  do:["Xushbo'ysiz, yumshoq vositalardan foydalaning","Kam vositadan iborat tartib tuzing","Har kuni SPF (mineral turini ko'ring)","Qizartiradigan omillarni yozib boring","Tinchlantiruvchi: pantenol, tsentella, niatsinamid"],
+  avoid:["Skrab va kuchli kislotalar","Spirt, mentol, efir moylar","Issiq suv","Bir vaqtda yangi vositalar"],
+  act:[["Pantenol (B5)","Tinchlantiradi","Odatda yaxshi o'tadi"],["Tsentella (madekassosid)","Qizargan terini yumshatadi","Allergiya kam, lekin bor"],["Azelain kislotasi","Qizarish va toshmaga","Shifokor maslahati bilan"],["Seramidlar","Himoya qatlamini mustahkamlaydi","Odatda yaxshi o'tadi"]],
+  am:[["Yumshoq yuvish yoki suv","tozalash"],["Tinchlantiruvchi tonik yoki sprey","tonik"],["Sezgir uchun krem","namlash"],["Mineral SPF","spf"]],
+  pm:[["Mitsellyar suv va yumshoq yuvish","tozalash"],["Tinchlantiruvchi balzam","namlash"]],
+  ids:["skin1004-ampoule","boj-calming","axisy-artichoke","axisy-sunscreen","boj-ginseng-water"],
+  doc:"Doimiy qizarish, ko'rinadigan tomirlar, yonish hissi, ko'z qizarishi yoki yiringsiz toshmalar bo'lsa dermatologga boring: bu rosatsea bo'lishi mumkin.",
+  faq:[["Sezgir terida kislota ishlatsa bo'ladimi?","Faqat juda yumshoq va kam. Avval tinchlantiring, so'ng shifokor bilan maslahatlashing."],["Qizarish tezda ketishi uchun nima qilaman?","Salqin (sovuq emas) suv, yumshoq balzam va SPF. Hech narsa surtmaslik ham mumkin."]]},
+ koz:{name:"Ko'z ostidagi soya va shish",g:"Yuz",color:"#cdd3ff",short:"Qoraygan ko'z osti va shishgan qovoq.",
+  what:"Ko'z atrofi terisi juda yupqa. Qoraygan soya irsiyat, pigment va yupqa teridan; shish esa uyqusizlik, tuz yoki allergiyadan bo'lishi mumkin.",
+  why:["Irsiyat","Uyqusizlik va charchoq","Allergiya, burun bitishi","Pigment va yupqa teri","Tuzli ovqat, kam suv"],
+  do:["Yetarli uyqu","Sovuq kompress shishga","Ko'z atrofi kremi va SPF","Kofeinli serum vaqtincha shishga","Konsiler bilan yashirish"],
+  avoid:["Ko'zni ishqalash","Kislotali vositalarni ko'z atrofiga surtish","Uyqudan oldin ko'p tuz va suv","Ko'z atrofiga SPFsiz chiqish"],
+  act:[["Kofein","Vaqtincha shishni kamaytiradi","Doimiy yechim emas"],["Vitamin K, C","Soyani yorug'lashtirishi mumkin","Natija har xil"],["Retinol (juda kam)","Teri yupqaligiga yordam beradi","Faqat shifokor maslahati bilan"]],
+  am:[["Ko'z atrofi serumi","koz"],["Ko'z atrofi kremi","koz"],["SPF","spf"]],
+  pm:[["Ko'z atrofi kremi","koz"]],
+  ids:["boj-revive-eye"],
+  doc:"Bir tomonlama keskin shish, og'riq yoki qizarish bo'lsa shifokorga boring.",
+  faq:[["Qoraygan soya butunlay ketadimi?","Irsiy bo'lsa yo'q, lekin yaxshi uyqu, SPF va kremlar kamaytiradi."],["Konsiler qaysi rangda bo'lishi kerak?","Yuz tusidan bir tonna yorug'roq, sariq asosli."]]},
+ kepak:{name:"Kepak",g:"Soch",color:"#d7c4ff",short:"Bosh terisidan oq po'st tushishi, qichishish.",
+  what:"Bosh terisi po'sti tushishi ko'pincha zamburug' (Malassezia) va yog'lilik bilan bog'liq. Quruq teri bilan adashtiriladi.",
+  why:["Malassezia zamburug'i","Yog'li yoki juda quruq bosh terisi","Kam yuvish","Stress, sovuq havo"],
+  do:["Kepakka qarshi shampunni haftada 2–3 marta ishlating","Ko'pirtirib 3–5 daqiqa ushlab turing","Yaxshilab chayqang","Oddiy shampun bilan almashtirib turing"],
+  avoid:["Tirnash","Juda issiq suv","Og'ir soch moylarini bosh terisiga surish","Kamdan-kam yuvish"],
+  act:[["Sink pirition","Zamburug'ga qarshi","Quruqlik berishi mumkin"],["Ketokonazol","Kuchli zamburug'ga qarshi (dorixonada)","Shifokor yoki farmatsevt maslahati bilan"],["Salitsil kislotasi","Po'stni yumshatadi","Rangli sochni quritishi mumkin"]],
+  am:[["Kepakka qarshi shampun (haftada 2–3)","soch"]],
+  pm:[["Uchlariga konditsioner","soch"]],
+  ids:[],
+  doc:"4 haftada yaxshilanish bo'lmasa, qizil yallig'langan joylar, qalin qatlam yoki sochning to'kilishi bo'lsa dermatologga boring (seboreik dermatit).",
+  faq:[["Kepak yuvmaslikdan bo'ladimi?","Ba'zan. Lekin ko'pincha zamburug' va teri turiga bog'liq."],["Shampunni qancha ushlab turaman?","3–5 daqiqa, ko'rsatmadagi vaqtga amal qiling."]]},
+ tokilish:{name:"Soch to'kilishi",g:"Soch",color:"#c9f0c2",short:"Sochning odatdagidan ko'p tushishi.",
+  what:"Kuniga 50–100 tola soch tushishi normal. Bundan ko'p yoki qalinligi kamaysa, sababni aniqlash kerak: kosmetika buni davolamaydi.",
+  why:["Temir yoki vitamin yetishmovchiligi","Qalqonsimon bez muammolari","Stress, kasallikdan yoki tug'ruqdan keyin","Qattiq parhez","Irsiyat"],
+  do:["Avval sababni shifokor bilan aniqlang","Yumshoq shampun va konditsioner","Sochni tortmasdan taralang","Issiq uskunalardan kam foydalaning","Sog'lom ovqatlanish"],
+  avoid:["Qattiq tortilgan turmak","Tez-tez bo'yash va oqartirish","'Mo'jizaviy' va'dalar","Shifokorsiz dori ishlatish"],
+  act:[["Himoya va tiklovchi (moy, niqob)","Singan uchlarni kamaytiradi, to'kilishni davolamaydi","Bosh terisiga og'ir surmang"],["Dori vositalari (minoksidil va b.)","Faqat shifokor tayinlaydi","Yon ta'siri bor"]],
+  am:[["Yumshoq parvarish","soch"]],
+  pm:[["Haftalik tiklovchi parvarish","soch"]],
+  ids:[],
+  doc:"Soch to'satdan ko'p to'kilsa, dog'-dog' tushsa yoki 2–3 oydan ortiq davom etsa, terapevt yoki dermatologga boring (qon tahlili kerak bo'lishi mumkin).",
+  faq:[["Qaysi shampun to'kilishni to'xtatadi?","Hech bir shampun sababni davolamaydi. Faqat sochni yumshoq tozalaydi."],["Soch uchlari sinishi va to'kilish bir narsami?","Yo'q. Sinish uzunlikda, to'kilish ildizdan. Parvarish sinishga yordam beradi."]]},
+ labqurish:{name:"Lablarning qurishi",g:"Lab",color:"#ffc2d1",short:"Yoriq, po'st tashlagan, og'riydigan lablar.",
+  what:"Lab terisi juda yupqa va yog' bezlari yo'q, shuning uchun u tez quriydi, ayniqsa sovuq va shamolda.",
+  why:["Lab yalash","Sovuq va quruq havo","Kam suv ichish","Matli lab bo'yoqlari","Quyosh nuri"],
+  do:["Kun davomida balzam surting","SPFli balzam tanlang","Kechqurun lab niqobini qo'ying","Suv ichishni unutmang","Po'stni yumshatib, yulmasdan ketkazing"],
+  avoid:["Lab yalash","Po'stni yulish","Mentol va kamforali balzamni ko'p ishlatish","Matli bo'yoqni balzamsiz surtish"],
+  act:[["Yog' va mumlar","Himoya qatlami hosil qiladi","Odatda yaxshi o'tadi"],["Pantenol","Tiklashga yordam beradi","Odatda yaxshi o'tadi"],["SPF filtrlari","Quyoshdan himoya","Qayta surtish kerak"]],
+  am:[["SPFli balzam","lab"]],
+  pm:[["Qalin lab niqobi","lab"]],
+  ids:["nivea-lip"],
+  doc:"Lab burchaklaridagi yara, qonaydigan yoriqlar yoki 2 haftada ketmasa, shifokorga boring.",
+  faq:[["Balzam ko'p surtsam, tobe bo'lib qolamanmi?","Yo'q, lekin mentol/kamfora li turlari ba'zilarda quritadi. Oddiy yog'li balzamni tanlang."],["Matli bo'yoqni lablarim quriganda ishlatsam bo'ladimi?","Avval balzam surting, so'ng bo'yoq. Yoriq lablarda ishlatmang."]]}
+};
+PROBLEMS.quruqlik.ids.push("clinique-moisture-surge","clinique-dramatically-different","ct-magic-cream");
+PROBLEMS.ajin.ids.push("el-advanced-night-repair","lancome-genifique","ct-magic-cream");
+PROBLEMS.labqurish.ids.push("lv-baume","dior-addict-lip-glow");
+const PR = Object.keys(PROBLEMS);
+const PR_OF_SKIN = {quruq:["quruqlik","ajin","labqurish"],yogli:["yoglilik","husnbuzar","qora","govak"],aralash:["govak","qora","yoglilik"],normal:["ajin","pigment","koz"],sezgir:["qizarish","quruqlik"]};
+const probsOf = pid => PR.filter(k=>PROBLEMS[k].ids.includes(pid));
+
+/* ======================= YORDAMCHILAR ======================= */
+const $app = document.getElementById("app"), $links = document.getElementById("links"), $sq = document.getElementById("sq");
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const pill = (h,t) => `<a class="pill" href="#${h}">${esc(t)}</a>`;
+const crumbs = items => `<nav class="crumbs" aria-label="Yo'l">${items.map((x,i)=> i<items.length-1 ? `<a href="#${x[0]}">${esc(x[1])}</a><span>›</span>` : `<span>${esc(x[1])}</span>`).join("")}</nav>`;
+const faqHtml = list => list.map(f=>`<details><summary>${esc(f[0])}</summary><div class="ans">${f[1]}</div></details>`).join("");
+const catName = id => (STEPS[id]||SECTIONS[id]).name;
+const catLink = id => STEPS[id] ? "etap-"+id : "bolim-"+id;
+function pcard(p){
+  const B=BRANDS[p.b];
+  return `<a class="pcard" href="#m-${p.id}"><div class="art" style="background:${B.c}">${logo(p.b,12)}${art(p.a,B.c)}</div><div class="body"><span class="brand">${esc(B.n)}</span><span class="name">${esc(p.n)}</span><span class="type">${esc(p.t)}</span></div></a>`;
+}
+const pgrid = list => list.length ? `<div class="grid">${list.map(pcard).join("")}</div>` : `<div class="empty">Bu bo'limda hozircha mahsulot yo'q.</div>`;
+const routList = arr => `<ol class="steps">${arr.map(x=>`<li>${esc(x[0])} <a href="#${catLink(x[1])}">(${catName(x[1])})</a></li>`).join("")}</ol>`;
+const prTile = k => { const R=PROBLEMS[k]; return `<a class="tile" href="#muammo-${k}" style="background:${R.color};color:#1d1230">${ti("pr-"+k,"#fff")}<span class="big">${R.name}</span><span class="small" style="color:#1d1230;opacity:.8">${R.short}</span></a>`; };
+const skinPills = s => s.length ? s.map(k=>pill("teri-"+k,SKINS[k].name)).join("") : `<span class="muted">Teri turiga bog'liq emas</span>`;
+
+/* ======================= SAHIFALAR ======================= */
+function vHome(){
+  const picks = ["boj-green-plum","axisy-dark-spot","skin1004-ampoule","boj-relief-sun","nivea-creme","boj-dynasty"].map(i=>byId[i]);
+  return `
+  <section class="hero">
+    <div><div class="lockup"><svg class="mk" viewBox="16 16 88 84"><use href="#mk"/></svg><div><span class="wm">Mahsuma</span><small>Skin · teri parvarishi atlasi</small></div></div>
+      <h1>Teringiz uchun <em>to'g'ri</em> tartib</h1>
+      <p class="lead">Teri turingizni aniqlang, har bir parvarish bosqichini tushuning va mashhur brendlarning mahsulotlari bilan tanishing. Hammasi tushunarli tilda, savol-javoblar bilan.</p>
+      <div class="row"><a class="btn" href="#tanlash">Teri turimni aniqlash</a><a class="btn alt" href="#brendlar">Brendlar va mahsulotlar</a></div></div>
+    <div class="stage" aria-hidden="true">
+      <div class="blob" style="inset:8% 8% 8% 8%;background:var(--lilac)"></div>
+      <div class="blob" style="width:34%;height:34%;right:2%;top:4%;background:var(--sun)"></div>
+      <div class="blob" style="width:26%;height:26%;left:0;bottom:10%;background:var(--mint)"></div>
+      <div class="p" style="width:30%;left:12%;top:26%;transform:rotate(-8deg)">${art("tube","#ff4f78")}</div>
+      <div class="p" style="width:38%;left:34%;top:34%">${art("jar","#b9f3d9")}</div>
+      <div class="p" style="width:26%;right:12%;top:30%;transform:rotate(8deg)">${art("dropper","#ffe28a")}</div>
+    </div>
+  </section>
+
+  <section class="sec"><h2>Sayt qanday ishlaydi</h2><p class="lead">Uchta yo'ldan istaganingizni tanlang.</p>
+    <div class="how3"><a class="box" href="#tanlash">${ti("tanlash","#ffe28a")}<div><h3>1. Teri turim</h3><p class="muted">3 savolli test, so'ng o'zingizga mos sahifa.</p></div></a>
+      <a class="box" href="#muammolar">${ti("muammolar","#ff4f78")}<div><h3>2. Muammom bor</h3><p class="muted">Toshma, dog', qizarish va boshqalar: nima qilish kerak.</p></div></a>
+      <a class="box" href="#etaplar">${ti("etap-serum","#b9f3d9")}<div><h3>3. Tartib kerak</h3><p class="muted">Bosqichlar: nima, qachon, qanday.</p></div></a></div></section>
+
+  <section class="sec"><h2>Muammoga qarab</h2><p class="lead">Teringizdagi yoki sochingizdagi muammoni bosing.</p>
+    <div class="grid sm">${PR.map(prTile).join("")}</div></section>
+
+  <section class="sec"><h2>Teri turingiz qaysi?</h2><p class="lead">Teri turi tanlovning asosi. Turni bosing: belgilari, tartibi va mos mahsulotlarni ko'rasiz.</p>
+    <div class="grid sm">${SK.map(k=>`<a class="tile" href="#teri-${k}" style="background:${SKINS[k].color};color:#1d1230">${ti("skin-"+k,"#fff")}<span class="big">${SKINS[k].name}</span><span class="small" style="color:#1d1230;opacity:.8">${SKINS[k].short}</span></a>`).join("")}</div>
+    <p style="margin-top:14px" class="muted">Turingizni bilmasangiz: <a href="#tanlash"><b>3 ta savolli test</b></a>.</p></section>
+
+  <section class="sec"><h2>Parvarish bosqichlari</h2><p class="lead">Vositalar shu tartibda surtiladi. Uchta bosqich asosiy, qolganlari ixtiyoriy.</p>
+    <div class="grid sm">${ORDER.map((id,i)=>{const S=STEPS[id];return `<a class="tile" href="#etap-${id}"><span style="display:flex;gap:10px;align-items:center">${ti("etap-"+id,S.color)}<span class="num" style="background:${S.color};color:#1d1230">${i<6?i+1:"+"}</span></span><span class="big">${S.name}</span><span class="badge" style="background:${S.core?"var(--mint)":"var(--sun)"}">${S.core?"Asosiy":"Ixtiyoriy"}</span><span class="small">${esc(S.why.split(".")[0])}.</span></a>`}).join("")}</div></section>
+
+  <section class="sec"><h2>Pardoz, soch, tana va boshqalar</h2>
+    <div class="grid sm">${Object.keys(SECTIONS).map(id=>`<a class="tile" href="#bolim-${id}" style="background:${SECTIONS[id].color};color:#1d1230">${ti("bolim-"+id,"#fff")}<span class="big">${SECTIONS[id].name}</span><span class="small" style="color:#1d1230;opacity:.8">${P.filter(p=>p.c===id).length} mahsulot</span></a>`).join("")}</div></section>
+
+  <section class="sec"><h2>Tanlangan mahsulotlar</h2><p class="lead">Keng tanilgan va turli teri turlariga mos bo'lgan mahsulotlardan namuna. Reyting emas.</p>${pgrid(picks)}
+    <p style="margin-top:14px"><a class="btn alt" href="#brendlar">Barcha ${P.length} mahsulot</a></p></section>
+
+  <section class="sec"><h2>Brendlar</h2><p class="lead">Brendni bosing: uning barcha mahsulotlari ochiladi.</p>
+    <div class="row">${Object.keys(BRANDS).map(b=>`<a href="#brend-${b}" style="text-decoration:none">${logo(b,17)}</a>`).join("")}</div></section>
+
+  <section class="sec"><h2>Ko'p so'raladigan savollar</h2>${faqHtml(GFAQ[0][1])}<p><a class="btn alt" href="#savollar">Barcha savollar</a></p></section>`;
+}
+function vSkinIndex(){
+  return `${crumbs([["bosh","Bosh"],["teri","Teri turlari"]])}<div class="phead" style="background:var(--lilac);color:#1d1230"><div><h1>Teri turlari</h1><p class="lead">Beshta asosiy tur. O'zingiznikini tanlang.</p></div>${icoBig("skin-normal","#fff")}</div>
+  <div class="grid">${SK.map(k=>`<a class="tile" href="#teri-${k}" style="background:${SKINS[k].color};color:#1d1230">${ti("skin-"+k,"#fff")}<span class="big">${SKINS[k].name}</span><span class="small" style="color:#1d1230;opacity:.8">${SKINS[k].short}</span></a>`).join("")}</div>`;
+}
+function vSkin(k){
+  const S=SKINS[k]; if(!S) return vNotFound();
+  const stepList = routList;
+  const rec = P.filter(p=>p.s.includes(k));
+  const groups = ALLC.map(c=>[c,rec.filter(p=>p.c===c)]).filter(g=>g[1].length);
+  return `${crumbs([["bosh","Bosh"],["teri","Teri turlari"],["teri-"+k,S.name]])}
+  <div class="phead" style="background:${S.color};color:#1d1230"><div><div class="eyebrow" style="color:#1d1230">Teri turi</div><h1>${S.name}</h1><p class="lead">${S.short} ${S.why}</p></div>${icoBig("skin-"+k,"#fff")}</div>
+  <div class="cols"><div class="box"><h3>Qanday bilish mumkin</h3><ul>${S.sign.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="box good"><h3>Nima kerak</h3><ul>${S.need.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="box bad"><h3>Nimadan qochish kerak</h3><ul>${S.avoid.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+  <section class="sec"><h2>Kunlik tartib</h2><p class="lead">Har bir qadam sahifasida batafsil tushuntirish bor.</p>
+    <div class="cols"><div class="box am"><h3>Ertalab</h3>${stepList(S.am)}</div><div class="box pm"><h3>Kechqurun</h3>${stepList(S.pm)}</div></div></section>
+  <section class="sec"><h2>${S.name} teridagi keng tarqalgan muammolar</h2><p class="lead">Muammoni bosing: sabablari, nima qilish va mos mahsulotlar.</p><div class="grid sm">${PR_OF_SKIN[k].map(prTile).join("")}</div></section>
+  <section class="sec"><h2>${S.name} uchun mos mahsulotlar</h2><p class="lead">Bosqichlar bo'yicha. Mahsulotni bosing: tarkibi, ishlatilishi va ehtiyot choralari ko'rinadi.</p>
+    ${groups.map(([c,l])=>`<h3 style="margin:22px 0 10px"><a href="#${catLink(c)}">${catName(c)}</a></h3>${pgrid(l)}`).join("")}</section>
+  <section class="sec"><h2>Savol-javob</h2>${faqHtml(S.faq)}</section>`;
+}
+function vStepIndex(){
+  return `${crumbs([["bosh","Bosh"],["etaplar","Bosqichlar"]])}<div class="phead" style="background:var(--mint);color:#1d1230"><div><h1>Parvarish bosqichlari</h1><p class="lead">Tartib: tozalash, tonik, serum, ko'z atrofi, namlash, quyoshdan himoya. Niqob haftada 1–2 marta.</p></div>${icoBig("etap-serum","#fff")}</div>
+  <div class="grid">${ORDER.map((id,i)=>{const S=STEPS[id];return `<a class="tile" href="#etap-${id}"><span style="display:flex;gap:10px;align-items:center">${ti("etap-"+id,S.color)}<span class="num" style="background:${S.color};color:#1d1230">${i<6?i+1:"+"}</span></span><span class="big">${S.name}</span><span class="badge" style="background:${S.core?"var(--mint)":"var(--sun)"}">${S.core?"Asosiy":"Ixtiyoriy"}</span><span class="small">${esc(S.why)}</span></a>`}).join("")}</div>`;
+}
+function vStep(id){
+  const S=STEPS[id]; if(!S) return vNotFound();
+  const i=ORDER.indexOf(id), prev=ORDER[i-1], next=ORDER[i+1];
+  return `${crumbs([["bosh","Bosh"],["etaplar","Bosqichlar"],["etap-"+id,S.name]])}
+  <div class="phead" style="background:${S.color};color:#1d1230"><div><div class="eyebrow" style="color:#1d1230">${i<6?`${i+1}-bosqich`:"Haftalik"} · ${S.core?"Asosiy":"Ixtiyoriy"}</div><h1>${S.name}</h1><p class="lead">${esc(S.why)}</p></div>${icoBig("etap-"+id,"#fff")}</div>
+  <div class="cols"><div class="box"><h3>Qachon</h3><p>${esc(S.when)}</p></div>
+    <div class="box"><h3>Qanday ishlatiladi</h3><ol class="steps">${S.how.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+    <div class="box bad"><h3>Ko'p uchraydigan xatolar</h3><ul>${S.mistakes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+  <section class="sec"><h2>Teri turiga qarab tanlash</h2><div class="table"><table><thead><tr><th>Teri turi</th><th>Nimaga e'tibor berish kerak</th></tr></thead><tbody>${SK.map(k=>`<tr><td><a href="#teri-${k}">${SKINS[k].name}</a></td><td>${esc(S.pick[k])}</td></tr>`).join("")}</tbody></table></div></section>
+  <section class="sec"><h2>Mahsulotlar</h2>${pgrid(P.filter(p=>p.c===id))}</section>
+  <section class="sec"><h2>Savol-javob</h2>${faqHtml(S.faq)}</section>
+  <div class="row">${prev?`<a class="btn alt" href="#etap-${prev}">← ${STEPS[prev].name}</a>`:""}${next?`<a class="btn" href="#etap-${next}">${STEPS[next].name} →</a>`:""}</div>`;
+}
+function vSection(id){
+  const S=SECTIONS[id]; if(!S) return vNotFound();
+  return `${crumbs([["bosh","Bosh"],["bolim-"+id,S.name]])}
+  <div class="phead" style="background:${S.color};color:#1d1230"><div><h1>${S.name}</h1><p class="lead">${esc(S.why)}</p></div>${icoBig("bolim-"+id,"#fff")}</div>
+  <div class="cols"><div class="box"><h3>Qanday ishlatiladi</h3><ol class="steps">${S.how.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div><div class="box good"><h3>Qanday tanlash</h3><p>${esc(S.pick)}</p></div></div>
+  <section class="sec"><h2>Mahsulotlar</h2>${pgrid(P.filter(p=>p.c===id))}</section>
+  <section class="sec"><h2>Savol-javob</h2>${faqHtml(S.faq)}</section>`;
+}
+const brandTile = b => `<a class="tile" href="#brend-${b}" style="border-top:10px solid ${BRANDS[b].c}">${logo(b,20)}<span class="small">${esc(BRANDS[b].land)} · ${P.filter(p=>p.b===b).length} mahsulot</span><span class="small">${esc(BRANDS[b].d)}</span></a>`;
+function vBrands(){
+  const list = Object.keys(BRANDS);
+  return `${crumbs([["bosh","Bosh"],["brendlar","Brendlar"]])}<div class="phead" style="background:var(--sun);color:#1d1230"><div><h1>Brendlar</h1><p class="lead">${list.length} brend, ${P.length} mahsulot. Tanlov keng tanilgan va turli maqsadlar uchun mos mahsulotlarga asoslangan, reyting emas. Brend yozuvlari tasviriy, rasmiy logotip emas.</p></div>${icoBig("brendlar","#fff")}</div>
+  ${[["Hashamatli pardoz va atir brendlari",list.filter(b=>BRANDS[b].lux)],["Teri parvarishi brendlari",list.filter(b=>!BRANDS[b].lux)]].map(g=>g[1].length?`<section class="sec" style="margin-block:26px"><h2 style="margin-bottom:12px">${g[0]}</h2><div class="grid">${g[1].map(brandTile).join("")}</div></section>`:"").join("")}
+  <section class="sec"><h2>Barcha mahsulotlar</h2>${ALLC.map(c=>{const l=P.filter(p=>p.c===c);return l.length?`<h3 style="margin:22px 0 10px"><a href="#${catLink(c)}">${catName(c)}</a></h3>${pgrid(l)}`:""}).join("")}</section>`;
+}
+function vBrand(b){
+  const B=BRANDS[b]; if(!B) return vNotFound();
+  return `${crumbs([["bosh","Bosh"],["brendlar","Brendlar"],["brend-"+b,B.n]])}
+  <div class="phead" style="background:${B.c};color:#1d1230"><div><div class="eyebrow" style="color:#1d1230">${esc(B.land)}</div><h1>${esc(B.n)}</h1><p class="lead">${esc(B.d)}</p><div style="margin-top:14px">${logo(b,26,true)}</div></div>${icoBig("brendlar",B.c)}</div>
+  <div class="cols" style="margin-bottom:22px"><div class="box good"><h3>Nima uchun bu brend</h3><p>${esc(BRAND_WHY[b])}</p></div><div class="box"><h3>Qaysi muammolarga</h3><div class="pills">${PR.filter(k=>PROBLEMS[k].ids.some(i=>byId[i]&&byId[i].b===b)).map(k=>pill("muammo-"+k,PROBLEMS[k].name)).join("")||"<span class=\"muted\">Alohida muammoga bog'liq emas</span>"}</div><p class="muted" style="margin-top:10px;font-size:14px">Mamlakat: ${esc(B.land)} · ${P.filter(p=>p.b===b).length} mahsulot</p></div></div>
+  ${pgrid(P.filter(p=>p.b===b))}`;
+}
+function vProduct(id){
+  const p=byId[id]; if(!p) return vNotFound();
+  const B=BRANDS[p.b];
+  const idx=ORDER.indexOf(p.c);
+  const sim=P.filter(q=>q.id!==p.id && q.c===p.c).slice(0,3);
+  const skinTxt = p.s.length ? `Ishlab chiqaruvchi tavsifi va tarkibiga ko'ra, bu vosita ${p.s.map(k=>SKINS[k].name.toLowerCase()).join(", ")} uchun mos keladi. Sezgir bo'lsangiz, avval bilakda sinab ko'ring.` : "Bu vosita teri turiga bog'liq emas. Rang yoki tekstura tanlovi shaxsiy ehtiyojga qarab belgilanadi.";
+  const faq=[["Bu vosita mening teri turimga mosmi?",skinTxt],["Qachon va qanday ishlatiladi?",`${esc(p.w)}. ${p.h.map(esc).join(". ")}.`],["Narxi qancha va qayerdan olish mumkin?","Bu sayt mahsulot sotmaydi. Narx do'konga qarab farq qiladi, rasmiy sotuvchidan xarid qiling va qadoqdagi tarkibni tekshiring."]];
+  return `${crumbs([["bosh","Bosh"],["brendlar","Brendlar"],["brend-"+p.b,B.n],["m-"+p.id,p.n]])}
+  <div class="pd"><div class="art" style="background:${B.c}">${art(p.a,B.c)}</div>
+    <div class="info"><div class="brandline"><a href="#brend-${p.b}" style="border:0;text-decoration:none">${logo(p.b,18)}</a></div><h1>${esc(p.n)}</h1><p class="muted" style="font-size:18px">${esc(p.t)}</p>
+      <div class="pills" style="margin-top:12px">${pill(catLink(p.c),catName(p.c))}${probsOf(p.id).map(k=>pill("muammo-"+k,PROBLEMS[k].name)).join("")}${p.s.length?p.s.map(k=>pill("teri-"+k,SKINS[k].name)).join(""):""}</div>
+      <p style="margin-top:16px;font-size:17px">${esc(p.d)}</p>
+      <div class="warn"><b>Ehtiyot bo'ling:</b> ${esc(p.x)}</div></div></div>
+  <div class="facts">
+    <div class="fact"><h3>Kimga mos</h3><div class="pills">${skinPills(p.s)}</div></div>
+    <div class="fact"><h3>Asosiy tarkib / xususiyatlar</h3><ul>${p.k.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="fact"><h3>Qachon</h3><p>${esc(p.w)}</p></div>
+    <div class="fact"><h3>Qanday ishlatiladi</h3><ol>${p.h.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>
+  </div>
+  <section class="sec"><h2>Tartibdagi o'rni</h2>${idx>=0?`<p class="lead">Bu vosita <b>${catName(p.c)}</b> bosqichiga kiradi. Parvarish tartibi:</p><div class="timeline">${ORDER.slice(0,6).map(c=>`<a href="#etap-${c}" class="${c===p.c?"on":""}">${STEPS[c].name}</a>`).join("")}</div><p style="margin-top:12px"><a href="#etap-${p.c}"><b>${catName(p.c)} bosqichi haqida batafsil →</b></a></p>`:`<p class="lead">Bu vosita <b>${catName(p.c)}</b> bo'limiga kiradi. <a href="#bolim-${p.c}"><b>Bo'lim sahifasi →</b></a></p>`}</section>
+  <section class="sec"><h2>Savol-javob</h2>${faqHtml(faq)}</section>
+  ${sim.length?`<section class="sec"><h2>Shu bosqichdagi boshqa mahsulotlar</h2>${pgrid(sim)}</section>`:""}`;
+}
+function vProblems(){
+  const groups = ["Yuz","Yuz va tana","Soch","Lab"];
+  const by = g => PR.filter(k=>PROBLEMS[k].g===g);
+  return `${crumbs([["bosh","Bosh"],["muammolar","Muammolar"]])}<div class="phead" style="background:var(--coral);color:#1d1230"><div><h1>Teri va soch muammolari</h1><p class="lead">Husnbuzar, qora nuqtalar, g'ovaklar, dog'lar, ajin, qizarish va boshqalar. Muammoni tanlang: sabablari, nima qilish kerakligi, foydali moddalar, kunlik tartib va mos mahsulotlar chiqadi.</p></div>${icoBig("muammolar","#fff")}</div>
+  ${groups.map(g=>by(g).length?`<section class="sec" style="margin-block:30px"><h2 style="margin-bottom:12px">${g}</h2><div class="grid">${by(g).map(prTile).join("")}</div></section>`:"").join("")}
+  <div class="doc"><div><b>Eslatma.</b> Bu sahifalar umumiy ma'lumot. Og'ir, og'riqli yoki uzoq davom etayotgan holatlarda dermatologga murojaat qiling.</div></div>`;
+}
+function vProblem(k){
+  const R=PROBLEMS[k]; if(!R) return vNotFound();
+  const list = R.ids.map(i=>byId[i]).filter(Boolean);
+  return `${crumbs([["bosh","Bosh"],["muammolar","Muammolar"],["muammo-"+k,R.name]])}
+  <div class="phead" style="background:${R.color};color:#1d1230"><div><div class="eyebrow" style="color:#1d1230">Muammo · ${R.g}</div><h1>${R.name}</h1><p class="lead">${esc(R.what)}</p></div>${icoBig("pr-"+k,"#fff")}</div>
+  <div class="cols"><div class="box"><h3>Nega paydo bo'ladi</h3><ul>${R.why.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="box good"><h3>Nima qilish kerak</h3><ul>${R.do.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="box bad"><h3>Nimadan qochish kerak</h3><ul>${R.avoid.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
+  <section class="sec"><h2>Foydali faol moddalar</h2><p class="lead">Qadoqdagi tarkibdan shularni qidiring.</p><div class="table"><table><thead><tr><th>Modda</th><th>Nima qiladi</th><th>Ehtiyot choralari</th></tr></thead><tbody>${R.act.map(a=>`<tr><td>${esc(a[0])}</td><td>${esc(a[1])}</td><td>${esc(a[2])}</td></tr>`).join("")}</tbody></table></div></section>
+  <section class="sec"><h2>Kunlik tartib</h2><p class="lead">Qadamni bosing: shu bosqichning batafsil sahifasi ochiladi.</p>
+    <div class="cols"><div class="box am"><h3>Ertalab</h3>${routList(R.am)}</div><div class="box pm"><h3>Kechqurun</h3>${routList(R.pm)}</div></div></section>
+  <section class="sec"><h2>Mos mahsulotlar</h2><p class="lead">Mahsulotni bosing: tarkibi, ishlatilishi va ehtiyot choralari ko'rinadi. Bu tavsiya yoki reyting emas, shunchaki ma'lumot.</p>${list.length?pgrid(list):'<div class="empty">Saytdagi brendlar orasida bu muammo uchun mos mahsulot yo\'q. Yuqoridagi maslahatlarga amal qiling, kerak bo\'lsa shifokorga murojaat qiling.</div>'}</section>
+  <section class="sec"><div class="doc"><div><b>Shifokorga qachon borish kerak.</b> ${esc(R.doc)}</div></div></section>
+  <section class="sec"><h2>Savol-javob</h2>${faqHtml(R.faq)}</section>
+  <section class="sec"><h2>Boshqa muammolar</h2><div class="pills">${PR.filter(x=>x!==k).map(x=>pill("muammo-"+x,PROBLEMS[x].name)).join("")}</div></section>`;
+}
+function vMakeup(){
+  const lux=Object.keys(BRANDS).filter(b=>BRANDS[b].lux);
+  return `${crumbs([["bosh","Bosh"],["pardoz","Pardoz va atir"]])}<div class="phead" style="background:#ffb3c6;color:#1d1230"><div><h1>Pardoz va atir</h1><p class="lead">Kosmetika turlari bo'yicha: poydevor, lab bo'yoqlari, ko'z pardozi, yuz pardozi va atirlar. Turni tanlang, so'ng brend va mahsulotni ko'ring.</p></div>${icoBig("pardoz","#fff")}</div>
+  <div class="grid">${MAKEUP.map(id=>`<a class="tile" href="#bolim-${id}" style="background:${SECTIONS[id].color};color:#1d1230">${ti("bolim-"+id,"#fff")}<span class="big">${SECTIONS[id].name}</span><span class="small" style="color:#1d1230;opacity:.8">${P.filter(p=>p.c===id).length} mahsulot</span></a>`).join("")}</div>
+  <section class="sec"><h2>Hashamatli brendlar</h2><p class="lead">Brendni bosing: uning barcha mahsulotlari ochiladi.</p><div class="row">${lux.map(b=>`<a href="#brend-${b}" style="text-decoration:none">${logo(b,17)}</a>`).join("")}</div></section>
+  ${MAKEUP.map(id=>`<section class="sec" style="margin-block:30px"><h2 style="margin-bottom:12px"><a href="#bolim-${id}" style="text-decoration:none">${SECTIONS[id].name}</a></h2>${pgrid(P.filter(p=>p.c===id))}</section>`).join("")}`;
+}
+function vFaq(){
+  return `${crumbs([["bosh","Bosh"],["savollar","Savollar"]])}<div class="phead" style="background:var(--sky);color:#1d1230"><div><h1>Savol-javob</h1><p class="lead">Eng ko'p so'raladigan savollar. Javob topolmasangiz, dermatolog yoki kosmetologga murojaat qiling.</p></div>${icoBig("savollar","#fff")}</div>
+  ${GFAQ.map(g=>`<section class="sec" style="margin-block:30px"><h2 style="margin-bottom:12px">${g[0]}</h2>${faqHtml(g[1])}</section>`).join("")}`;
+}
+/* Test */
+const QZ = [
+ {q:"Yuvgandan 30–60 daqiqa keyin yuzingiz qanday his qilinadi?",o:["Tortishadi, quruq","Qulay, normal","Faqat T-zona (peshona, burun) yaltiraydi","Butun yuz yaltiraydi","Qizaradi yoki achishadi"],s:[{quruq:2},{normal:2},{aralash:2},{yogli:2},{sezgir:3}]},
+ {q:"Kun oxirida (tushdan keyin) yuzingiz qanday?",o:["Quruq, po'st tashlashi mumkin","Normal","T-zona yog'li, yonoqlar normal yoki quruq","Butun yuz yog'li"],s:[{quruq:1},{normal:1},{aralash:1},{yogli:1}]},
+ {q:"Yangi vositalarga munosabat?",o:["Odatda muammo bo'lmaydi","Ba'zan qizarish yoki achishish","Tez-tez qizarish yoki achishish"],s:[{},{sezgir:1},{sezgir:3}]}
+];
+let ans=[null,null,null];
+function vQuiz(){
+  const done = ans.every(a=>a!==null);
+  let res="";
+  if(done){
+    const sc={quruq:0,yogli:0,aralash:0,normal:0,sezgir:0};
+    ans.forEach((a,i)=>{const o=QZ[i].s[a]; for(const k in o) sc[k]+=o[k];});
+    const best = SK.reduce((m,k)=>sc[k]>sc[m]?k:m,"normal");
+    const S=SKINS[best];
+    res=`<div class="result"><div class="eyebrow" style="color:#1d1230">Taxminiy natija</div><h2>${S.name}</h2><p>${S.short}</p><div class="row" style="margin-top:14px"><a class="btn" href="#teri-${best}">${S.name} sahifasi</a><a class="btn alt" href="#brendlar">Mahsulotlar</a></div><p style="margin-top:12px;font-size:14px">Bu test taxminiy. Aniq tashxis uchun dermatologga murojaat qiling.</p></div>`;
+  }
+  return `${crumbs([["bosh","Bosh"],["tanlash","Teri turini aniqlash"]])}<div class="phead" style="background:var(--lilac);color:#1d1230"><div><h1>Teri turimni aniqlash</h1><p class="lead">Uchta savolga javob bering. Natija darrov chiqadi.</p></div>${icoBig("tanlash","#fff")}</div>
+  ${QZ.map((z,qi)=>`<div class="q"><h3>${qi+1}. ${esc(z.q)}</h3><div class="opts">${z.o.map((o,oi)=>`<button class="opt" data-q="${qi}" data-o="${oi}" aria-pressed="${ans[qi]===oi}">${esc(o)}</button>`).join("")}</div></div>`).join("")}
+  ${res}${done?`<p style="margin-top:14px"><button class="opt" data-reset="1">Testni qayta boshlash</button></p>`:""}`;
+}
+function vSearch(){
+  const t=($sq.value||"").trim().toLowerCase();
+  if(!t) return `${crumbs([["bosh","Bosh"],["qidiruv","Qidiruv"]])}<div class="empty">Qidirish oynasiga so'z yozing: masalan, serum, Nivea, SPF.</div>`;
+  const hit = P.filter(p=>(p.n+" "+BRANDS[p.b].n+" "+p.t+" "+p.k.join(" ")+" "+p.d).toLowerCase().includes(t));
+  const steps = ORDER.filter(id=>STEPS[id].name.toLowerCase().includes(t));
+  const skins = SK.filter(k=>SKINS[k].name.toLowerCase().includes(t));
+  const brands = Object.keys(BRANDS).filter(b=>BRANDS[b].n.toLowerCase().includes(t));
+  const probs = PR.filter(k=>(PROBLEMS[k].name+" "+PROBLEMS[k].short+" "+PROBLEMS[k].what).toLowerCase().includes(t));
+  return `${crumbs([["bosh","Bosh"],["qidiruv","Qidiruv"]])}<h2 style="margin-bottom:16px">Qidiruv: "${esc(t)}"</h2>
+  ${skins.length||steps.length||brands.length||probs.length?`<div class="pills" style="margin-bottom:18px">${probs.map(k=>pill("muammo-"+k,PROBLEMS[k].name)).join("")}${skins.map(k=>pill("teri-"+k,SKINS[k].name)).join("")}${steps.map(c=>pill("etap-"+c,STEPS[c].name)).join("")}${brands.map(b=>pill("brend-"+b,BRANDS[b].n)).join("")}</div>`:""}
+  ${hit.length?pgrid(hit):`<div class="empty">Hech narsa topilmadi. Boshqa so'z bilan urinib ko'ring.</div>`}`;
+}
+function vNotFound(){ return `${crumbs([["bosh","Bosh"],["bosh","Topilmadi"]])}<div class="empty">Sahifa topilmadi. <a href="#bosh"><b>Bosh sahifaga qaytish</b></a></div>`; }
+
+/* ======================= YO'NALTIRISH ======================= */
+const NAV = [["bosh","Bosh"],["teri","Teri turlari"],["muammolar","Muammolar"],["etaplar","Bosqichlar"],["brendlar","Brendlar"],["pardoz","Pardoz"],["savollar","Savollar"],["tanlash","Teri testi"]];
+function render(){
+  const h = (location.hash||"#bosh").slice(1) || "bosh";
+  const i = h.indexOf("-"), key = i<0?h:h.slice(0,i), arg = i<0?"":h.slice(i+1);
+  let html, cur = key;
+  switch(key){
+    case "bosh": html=vHome(); break;
+    case "teri": html = arg?vSkin(arg):vSkinIndex(); break;
+    case "muammolar": html=vProblems(); break;
+    case "muammo": html=vProblem(arg); cur="muammolar"; break;
+    case "etaplar": html=vStepIndex(); break;
+    case "etap": html=vStep(arg); cur="etaplar"; break;
+    case "pardoz": html=vMakeup(); break;
+    case "bolim": html=vSection(arg); cur=MAKEUP.includes(arg)?"pardoz":"brendlar"; break;
+    case "brendlar": html=vBrands(); break;
+    case "brend": html=vBrand(arg); cur="brendlar"; break;
+    case "m": html=vProduct(arg); cur="brendlar"; break;
+    case "savollar": html=vFaq(); break;
+    case "tanlash": html=vQuiz(); break;
+    case "qidiruv": html=vSearch(); cur=""; break;
+    default: html=vNotFound(); cur="";
+  }
+  $app.innerHTML = html;
+  $links.innerHTML = NAV.map(([id,n])=>`<a href="#${id}" ${id===cur?'aria-current="page"':""}>${n}</a>`).join("");
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", render);
+$sq.addEventListener("input", ()=>{ if($sq.value.trim() && location.hash!=="#qidiruv") location.hash="qidiruv"; else if(location.hash==="#qidiruv") render(); });
+$app.addEventListener("click", e=>{
+  const b=e.target.closest(".opt"); if(!b) return;
+  if(b.dataset.reset){ ans=[null,null,null]; }
+  else { ans[+b.dataset.q]=+b.dataset.o; }
+  const y=window.scrollY; $app.innerHTML=vQuiz(); window.scrollTo(0,y);
+});
+render();
+</script>
