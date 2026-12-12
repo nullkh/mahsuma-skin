@@ -975,7 +975,7 @@ for(const b in BRANDS){ BRANDS[b].g=[BCOL[b][0],BCOL[b][1]]; BRANDS[b].c=BCOL[b]
 /* ======================= YANGI: HAQIQIY RASM, SO'M NARX, HAMYONBOP MUQOBIL (v8) ======================= */
 /* ===== DO'KON SOZLAMALARI: shu yerni to'ldirib, `node build.js` qayta ishga tushiriladi ===== */
 const SHOP = {
-  telegram: "",   // buyurtma boradigan Telegram username (@ belgisisiz)
+  telegram: "khoshimovaa_mm",   // buyurtma boradigan Telegram username (@ belgisisiz)
   phone: "",      // telefon, masalan "+998901234567"
   markup: 0,      // narxga ustama, foizda
   delivery: "",   // yetkazish muddati, masalan "15–25 kun"
@@ -1647,7 +1647,7 @@ document.getElementById("cform").addEventListener("submit",async e=>{
   const fallback=(why)=>{
     const msg=orderText(f);
     const send=SHOP.telegram?`<a class="btn wide" target="_blank" rel="noopener" href="https://t.me/${encodeURIComponent(SHOP.telegram)}?text=${encodeURIComponent(msg)}">Telegramda yuborish</a>`:"";
-    out.innerHTML=`<div class="order"><h3>Buyurtma matni tayyor</h3><pre id="otext"></pre><p class="note">${why}</p>${send}<button type="button" class="btn alt wide" id="ocopy">Matnni nusxalash</button></div>`;
+    out.innerHTML=SHOP.telegram?`<div class="order"><h3>Buyurtma tayyor</h3><p class="note">Pastdagi tugmani bosing: Telegram ochiladi va buyurtma matni do'kon egasiga yuboriladi. Yuborish tugmasini bosishni unutmang.</p>${send}<pre id="otext"></pre><button type="button" class="btn alt wide" id="ocopy">Matnni nusxalash</button></div>`:`<div class="order"><h3>Buyurtma matni tayyor</h3><pre id="otext"></pre><p class="note">${why}</p>${send}<button type="button" class="btn alt wide" id="ocopy">Matnni nusxalash</button></div>`;
     document.getElementById("otext").textContent=msg;
     document.getElementById("ocopy").addEventListener("click",ev=>{ const b=ev.currentTarget, done=()=>b.textContent="Nusxalandi"; const manual=()=>{ const r=document.createRange(); r.selectNodeContents(document.getElementById("otext")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent="Matn belgilandi, nusxa oling"; }; navigator.clipboard?navigator.clipboard.writeText(msg).then(done,manual):manual(); });
     out.scrollIntoView({behavior:"smooth",block:"start"});
