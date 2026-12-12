@@ -406,6 +406,14 @@ footer b{font-weight:600;color:var(--ink)}
   .pair{width:270px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.marq-track{animation:none}.drawer,.scrim{transition:none}}
+
+.duo.trio{grid-template-columns:repeat(3,1fr)}
+.tier.mid{background:#d9cfc3;color:#1c1613}
+.tier.mid h3,.tier.save h3{font-size:clamp(26px,2.8vw,36px)}
+.tiersec{margin-block:44px 12px}
+.sechead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.sechead h2{margin:0}
+@media(max-width:860px){.duo.trio{grid-template-columns:1fr}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1387,6 +1395,10 @@ const GROUPS = {
   nabor:{n:"Naborlar",c:["nabor"],img:"axisy-the-glow-forecast-set-26"},
   parvarish:{n:"Yuz parvarishi",c:[...ORDER,"nuqta"],img:"tatcha-the-dewy-skin-cream"},
   pardoz:{n:"Pardoz",c:["poydevor","labrang","kozpardoz","yuzpardoz"],img:"huda-easy-bake-loose-baking"},
+  labrang:{n:"Pomada va lab rangi",c:["labrang"],img:"hourglass-unlocked-soft-matte-lipstick"},
+  poydevor:{n:"Poydevor va tonal",c:["poydevor"],img:"hourglass-illusion-luminous-glow-foundation-spf"},
+  kozpardoz:{n:"Ko'z pardozi",c:["kozpardoz"],img:"hourglass-ambient-lighting-palette"},
+  yuzpardoz:{n:"Yuz pardozi (rumyana, pudra)",c:["yuzpardoz"],img:"hourglass-ambient-lighting-finishing-powder"},
   lab:{n:"Lab parvarishi",c:["lab"],img:"laneige-lip-glowy-balm"},
   atir:{n:"Atirlar",c:["atir"],img:"lattafa-yara-candy"},
   soch:{n:"Soch",c:["soch"],img:"olaplex-n4-bond-maintenance-strengthening"},
@@ -1423,10 +1435,7 @@ function vHome(){
   ${section("Nima qidiryapsiz?",["katalog","Hammasi"],`<div class="cats">${Object.entries(GROUPS).map(([k,g])=>`<a class="cat" href="#katalog-${k}"><span class="ph-wrap">${byId[g.img]?`<img src="img/${g.img}.jpg" alt="" loading="lazy">`:""}</span><b>${g.n}</b><small>${P.filter(p=>inGroup(p,k)).length} mahsulot</small></a>`).join("")}</div>`)}
   ${section("Ko'p so'raladiganlar",["katalog","Barcha mahsulotlar"],`<div class="grid">${mix.map(pcard).join("")}</div>`)}
   ${(()=>{ const by={}; P.filter(p=>p.c==="nabor"&&hasPhoto(p.id)).forEach(p=>(by[p.b]=by[p.b]||[]).push(p)); const rr=[]; for(let i=0;rr.length<12&&i<4;i++) Object.values(by).forEach(l=>{ if(l[i]&&rr.length<12) rr.push(l[i]); }); return rr.length?section("Tayyor naborlar",["katalog-nabor","Barcha naborlar"],`<div class="rail">${rr.map(pcard).join("")}</div>`):""; })()}
-  <section class="sec"><div class="duo">
-    <a class="tier" href="#katalog-lux">${shots(["tatcha-the-dewy-serum-plumping","fenty-fenty-eau-de-parfum"])}<h3>Premium</h3><p>Dior, Chanel, Tatcha, Rare Beauty, Fenty va boshqalar.</p><u>Premiumni ko'rish</u></a>
-    <a class="tier save" href="#katalog-arzon">${shots(["byoma-phyto-mucin-glow-serum","versed-dew-point"])}<h3>Hamyonbop</h3><p>Koreys parvarishi, ColourPop, BYOMA, Versed va boshqalar.</p><u>Hamyonbopni ko'rish</u></a>
-  </div></section>
+  ${(()=>{ const pick=k=>P.filter(q=>tierOf(q)===k&&hasPhoto(q.id)).sort((x,y)=>k==="lux"?CAT[y.id].u-CAT[x.id].u:CAT[x.id].u-CAT[y.id].u).slice(0,2).map(q=>q.id); const cnt=k=>P.filter(q=>tierOf(q)===k).length; return `<section class="sec"><div class="duo trio"><a class="tier" href="#katalog-lux">${shots(pick("lux"))}<h3>Premium</h3><p>Eng qimmat, lux mahsulotlar: ${somOf(TIER_HI/RATE).toLocaleString("ru-RU")} so'mdan yuqori. ${cnt("lux")} ta.</p><u>Premiumni ko'rish</u></a><a class="tier mid" href="#katalog-arzon">${shots(pick("arzon"))}<h3>Hamyonbop</h3><p>O'rtacha narx, yaxshi sifat. ${cnt("arzon")} ta.</p><u>Hamyonbopni ko'rish</u></a><a class="tier save" href="#katalog-eng">${shots(pick("eng"))}<h3>Eng arzon</h3><p>${TIER_LO.toLocaleString("ru-RU")} so'mgacha eng hamyonbop narxlar. ${cnt("eng")} ta.</p><u>Eng arzonni ko'rish</u></a></div></section>`; })()}
   ${pairs.length?section("Qimmatmi yoki tejamlimi?",["muqobillar","Hamma juftliklar"],`<div class="rail">${pairs.slice(0,14).map(pairCard).join("")}</div>`):""}
   ${section("Buyurtma qanday ishlaydi",null,`<div class="howto">
     <div><i>1</i><b>Tanlang</b><p>Mahsulotni savatga qo'shing, rangini yozib qoldiring.</p></div>
@@ -1449,12 +1458,25 @@ function vPairs(){
 
 /* ---- 4. katalog ---- */
 const CF = {tier:"all",group:"all",brand:"all",sort:"pop",limit:24};
+const TIER_HI=450000, TIER_LO=150000; // so'm: Premium >= 450 000, Eng arzon <= 150 000
+const somOf=u=>Math.round(u*RATE*(1+SHOP.markup/100)/1000)*1000;
+const tierOf=p=>{ const c=CAT[p.id]; if(!c||c.u==null) return null; const s=somOf(c.u); return s>=TIER_HI?"lux":s<=TIER_LO?"eng":"arzon"; };
+const TIERS=[["lux","Premium","Eng qimmat mahsulotlar","down"],["arzon","Hamyonbop","O'rtacha narxdagi, sifatli tanlov","up"],["eng","Eng arzon","Eng hamyonbop narxlar","up"]];
 function catalogList(){
-  let l=P.filter(p=>(CF.tier==="all"||(CF.tier==="lux")===isLux(p))&&(CF.group==="all"||inGroup(p,CF.group))&&(CF.brand==="all"||p.b===CF.brand));
+  let l=P.filter(p=>(CF.tier==="all"||tierOf(p)===CF.tier)&&(CF.group==="all"||inGroup(p,CF.group))&&(CF.brand==="all"||p.b===CF.brand));
   const price=p=>CAT[p.id]&&CAT[p.id].u!=null?CAT[p.id].u:null;
   if(CF.sort==="pop"){ const seen={}; l=l.map(p=>[(seen[p.b]=(seen[p.b]||0)+1),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]); }
   else { const d=CF.sort==="up"?1:-1; l=[...l].sort((a,b)=>price(a)==null?1:price(b)==null?-1:(price(a)-price(b))*d); }
   return l;
+}
+function tieredView(l){
+  const pr=p=>CAT[p.id].u;
+  const out=TIERS.map(([k,name,sub,dir])=>{
+    const it=l.filter(p=>tierOf(p)===k).sort((a,b)=>dir==="down"?pr(b)-pr(a):pr(a)-pr(b));
+    if(!it.length) return "";
+    return `<section class="tiersec"><div class="sh"><h2>${name}</h2><span class="muted">${sub} · ${it.length} ta</span></div><div class="grid">${it.slice(0,8).map(pcard).join("")}</div>${it.length>8?`<div class="more"><button type="button" class="btn alt" data-f="tier" data-v="${k}">${name}: hammasini ko'rish (${it.length})</button></div>`:""}</section>`;
+  }).join("");
+  return out||`<div class="empty">Bu tanlovda mahsulot yo'q. <button type="button" class="chip" data-f="reset">Filtrlarni tozalash</button></div>`;
 }
 function catalogBody(){
   const l=catalogList();
@@ -1462,17 +1484,17 @@ function catalogBody(){
   const brands=Object.keys(BRANDS).sort((a,b)=>BRANDS[a].n.localeCompare(BRANDS[b].n));
   return `<div class="filters">
     <div class="fl">${chip("group","all","Hammasi")}${Object.entries(GROUPS).map(([k,g])=>chip("group",k,g.n)).join("")}</div>
-    <div class="fl">${chip("tier","all","Barcha narxlar")}${chip("tier","lux","Premium")}${chip("tier","arzon","Hamyonbop")}
+    <div class="fl">${chip("tier","all","Barcha narxlar")}${chip("tier","lux","Premium")}${chip("tier","arzon","Hamyonbop")}${chip("tier","eng","Eng arzon")}
       <select class="sel" data-s="brand" aria-label="Brend"><option value="all">Barcha brendlar</option>${brands.map(b=>`<option value="${b}"${CF.brand===b?" selected":""}>${esc(BRANDS[b].n)}</option>`).join("")}</select>
       <select class="sel" data-s="sort" aria-label="Saralash">${[["pop","Aralash tartib"],["up","Avval arzoni"],["down","Avval qimmati"]].map(o=>`<option value="${o[0]}"${CF.sort===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select>
       <span class="count" aria-live="polite">${l.length} mahsulot</span></div>
   </div>
-  ${l.length?`<div class="grid">${l.slice(0,CF.limit).map(pcard).join("")}</div>`:`<div class="empty">Bu tanlovda mahsulot yo'q. <button type="button" class="chip" data-f="reset">Filtrlarni tozalash</button></div>`}
-  ${l.length>CF.limit?`<div class="more"><button type="button" class="btn alt" data-f="more">Yana ko'rsatish (${l.length-CF.limit})</button></div>`:""}`;
+  ${(CF.tier==="all"&&CF.group!=="all"&&CF.brand==="all")?tieredView(l):l.length?`<div class="grid">${l.slice(0,CF.limit).map(pcard).join("")}</div>`:`<div class="empty">Bu tanlovda mahsulot yo'q. <button type="button" class="chip" data-f="reset">Filtrlarni tozalash</button></div>`}
+  ${(l.length>CF.limit&&!(CF.tier==="all"&&CF.group!=="all"&&CF.brand==="all"))?`<div class="more"><button type="button" class="btn alt" data-f="more">Yana ko'rsatish (${l.length-CF.limit})</button></div>`:""}`;
 }
 function vCatalog(arg){
   Object.assign(CF,{tier:"all",group:"all",brand:"all",limit:CF.limit});
-  if(arg==="lux"||arg==="arzon") CF.tier=arg; else if(GROUPS[arg]) CF.group=arg;
+  if(arg==="lux"||arg==="arzon"||arg==="eng") CF.tier=arg; else if(GROUPS[arg]) CF.group=arg;
   CF.limit=24;
   return `${crumbs([["bosh","Bosh"],["katalog","Katalog"]])}<div class="cathead"><h1>Katalog</h1><p>${P.length} mahsulot, ${Object.keys(BRANDS).length} brend. Narxlar so'mda.</p></div><div id="catbody">${catalogBody()}</div>`;
 }
